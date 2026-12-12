@@ -21,7 +21,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=global-styles-inline-css */
 </style>
 
-<link rel='stylesheet' id='fit101-main-css' href='../wp-content/themes/fit101/assets/css/main.css?ver=2.0.0.1797108534' media='all' />
+<link rel='stylesheet' id='fit101-main-css' href='../wp-content/themes/fit101/assets/css/main.css?ver=2.0.0.1797114218' media='all' />
 <link rel='stylesheet' id='fit101-motion-css' href='../wp-content/themes/fit101/assets/css/motion.css?ver=2.0.0.1797107288' media='all' />
 </head>
 <body class="wp-singular page-template-default page page-id-5 wp-embed-responsive wp-theme-fit101">
@@ -91,42 +91,13 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			<nav class="crumbs" aria-label="Migas de pan"><ol><li><a href="../">Inicio</a></li><li><span aria-current="page">Planes</span></li></ol></nav>			<h1 id="page-title" class="page-hero__title">Planes.</h1>
 							<p class="page-hero__lead">Entrena con acompañamiento profesional, a tu ritmo. Eliges cuántas clases quieres al mes y reservas en la app.</p>
 										<div class="page-hero__actions"><a class="btn btn--light btn--lg" href="#precios"><span>Ver precios</span><svg class="icon icon-arrow-down " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4.5v15M6 13.5l6 6 6-6"/></svg></a><a class="link-arrow" href="https://wa.me/593963271567?text=Hola%2C%20quiero%20ayuda%20para%20elegir%20mi%20plan%20en%20FIT101." target="_blank" rel="noopener"><span>¿Cuál me conviene?</span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></div>
-										<p class="page-hero__foot">Semipersonalizado desde $70 · Personalizado desde $120</p>
-					</div>
+								</div>
 					<figure class="page-hero__media"><img src="../wp-content/themes/fit101/assets/img/pagina-planes.webp?v=1796668969" alt="Coach de FIT101 acompaña a una alumna en una zancada con mancuernas" width="1200" height="1094" loading="eager" decoding="async" fetchpriority="high"></figure>
 			</div>
 </section>
 
-<section class="section section--alt" id="creditos" aria-labelledby="creditos-title">
-	<div class="wrap">
-		<div class="section-head">
-			<div>
-				<h2 id="creditos-title" class="h-display h2">Así funcionan <br>tus créditos.</h2>
-			</div>
-			<p class="section-head__aside">Cada crédito es una clase. <strong>Tú eliges cuándo usarlo.</strong></p>
-		</div>
-		<ol class="facts">
-							<li class="fact">
-					<p class="fact__label">Créditos</p>
-					<h3 class="fact__big">1 crédito, 1 clase.</h3>
-					<p>Eliges cuántas clases quieres al mes: de 4 a 20, o ilimitado.</p>
-				</li>
-							<li class="fact">
-					<p class="fact__label">Vigencia</p>
-					<h3 class="fact__big">30 días.</h3>
-					<p>Tus créditos duran 30 días desde que se activan y no se acumulan.</p>
-				</li>
-							<li class="fact">
-					<p class="fact__label">Reservas</p>
-					<h3 class="fact__big">1 hora antes.</h3>
-					<p>Reservas y cambias tus clases en la app, con mínimo 1 hora de anticipación.</p>
-				</li>
-					</ol>
-	</div>
-</section>
-
 <section class="section prices" id="precios" aria-labelledby="precios-title">
-	<div class="wrap" data-tabs>
+	<div class="wrap">
 		<div class="section-head">
 			<div>
 				<h2 id="precios-title" class="h-display h2">Elige tu plan.</h2>
@@ -134,208 +105,219 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			<p class="section-head__aside">Dos formas de entrenar, el mismo método. <strong>Precios en dólares, vigencia de 30 días.</strong></p>
 		</div>
 
-		<div class="tabs prices__tabs" role="tablist" aria-label="Modalidad">
-							<button class="tabs__btn" type="button" role="tab" id="tab-semipersonalizado" aria-controls="semipersonalizado" aria-selected="true">
-					Semipersonalizado<span class="tabs__sub">Grupos de 3 a 5 personas</span>
-				</button>
-							<button class="tabs__btn" type="button" role="tab" id="tab-personalizado" aria-controls="personalizado" aria-selected="false" tabindex="-1">
-					Personalizado<span class="tabs__sub">1:1 o 1:2</span>
-				</button>
-					</div>
+		<div class="matrix-wrap">
+			<table class="matrix">
+				<caption class="sr-only">Precios por mes según cuántas clases quieres, en semipersonalizado y personalizado</caption>
+				<thead>
+					<tr>
+						<th scope="col" class="matrix__corner">Clases al mes</th>
+													<th scope="col" class="matrix__mode" id="semipersonalizado" data-g="semi">
+								<span class="matrix__mode-name">Semi&shy;personalizado</span>
+								<span class="matrix__mode-sub">Grupos de 3 a 5 personas. Eliges día y hora en la app.</span>
+								<span class="matrix__mode-ideal">Ideal si ya entrenas: tu rutina se adapta a ti dentro del grupo.</span>
+							</th>
+													<th scope="col" class="matrix__mode" id="personalizado" data-g="personal">
+								<span class="matrix__mode-name">Personalizado</span>
+								<span class="matrix__mode-sub">1:1 o 1:2. Fijo con tu coach.</span>
+								<span class="matrix__mode-ideal">Ideal si tienes una lesión, estás empezando o nunca has entrenado.</span>
+							</th>
+											</tr>
+				</thead>
+				<tbody>
+											<tr>
+							<th scope="row" class="matrix__n">
+																	<span class="matrix__num">4</span>
+									<span class="matrix__week">una por semana</span>
+															</th>
+															<td class="matrix__cell" data-g="semi">
+									<a class="matrix__go" href="https://app.fit101.ec/login" aria-label="Elegir Plan 4 de Semipersonalizado: $70 al mes">
+										<span class="matrix__top">
+											<span class="matrix__price" data-precio="70">$70</span>
+											<span class="tag">Nuevo</span>										</span>
+										<span class="matrix__unit">$17,50 por clase</span>																				<svg class="icon icon-arrow-up-right matrix__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>									</a>
+								</td>
+															<td class="matrix__cell" data-g="personal">
+									<a class="matrix__go" href="https://app.fit101.ec/login" aria-label="Elegir Plan 4 de Personalizado: $120 al mes">
+										<span class="matrix__top">
+											<span class="matrix__price" data-precio="120">$120</span>
+											<span class="tag">Nuevo</span>										</span>
+										<span class="matrix__unit">$30 por clase</span>																				<svg class="icon icon-arrow-up-right matrix__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>									</a>
+								</td>
+													</tr>
+											<tr>
+							<th scope="row" class="matrix__n">
+																	<span class="matrix__num">8</span>
+									<span class="matrix__week">unas 2 por semana</span>
+															</th>
+															<td class="matrix__cell" data-g="semi">
+									<a class="matrix__go" href="https://app.fit101.ec/login" aria-label="Elegir Plan 8 de Semipersonalizado: $130 al mes">
+										<span class="matrix__top">
+											<span class="matrix__price" data-precio="130">$130</span>
+																					</span>
+										<span class="matrix__unit">$16,25 por clase</span>																					<span class="plan-was"><del>$150</del> <span class="save">Ahorras $20</span></span>
+																				<svg class="icon icon-arrow-up-right matrix__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>									</a>
+								</td>
+															<td class="matrix__cell" data-g="personal">
+									<a class="matrix__go" href="https://app.fit101.ec/login" aria-label="Elegir Plan 8 de Personalizado: $210 al mes">
+										<span class="matrix__top">
+											<span class="matrix__price" data-precio="210">$210</span>
+																					</span>
+										<span class="matrix__unit">$26,25 por clase</span>																					<span class="plan-was"><del>$240</del> <span class="save">Ahorras $30</span></span>
+																				<svg class="icon icon-arrow-up-right matrix__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>									</a>
+								</td>
+													</tr>
+											<tr>
+							<th scope="row" class="matrix__n">
+																	<span class="matrix__num">12</span>
+									<span class="matrix__week">unas 3 por semana</span>
+															</th>
+															<td class="matrix__cell" data-g="semi">
+									<a class="matrix__go" href="https://app.fit101.ec/login" aria-label="Elegir Plan 12 de Semipersonalizado: $150 al mes">
+										<span class="matrix__top">
+											<span class="matrix__price" data-precio="150">$150</span>
+																					</span>
+										<span class="matrix__unit">$12,50 por clase</span>																					<span class="plan-was"><del>$175</del> <span class="save">Ahorras $25</span></span>
+																				<svg class="icon icon-arrow-up-right matrix__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>									</a>
+								</td>
+															<td class="matrix__cell" data-g="personal">
+									<a class="matrix__go" href="https://app.fit101.ec/login" aria-label="Elegir Plan 12 de Personalizado: $255 al mes">
+										<span class="matrix__top">
+											<span class="matrix__price" data-precio="255">$255</span>
+																					</span>
+										<span class="matrix__unit">$21,25 por clase</span>																					<span class="plan-was"><del>$330</del> <span class="save">Ahorras $75</span></span>
+																				<svg class="icon icon-arrow-up-right matrix__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>									</a>
+								</td>
+													</tr>
+											<tr class="is-top">
+							<th scope="row" class="matrix__n">
+																	<span class="matrix__num">16</span>
+									<span class="matrix__week">unas 4 por semana</span>
+															</th>
+															<td class="matrix__cell is-top" data-g="semi">
+									<a class="matrix__go" href="https://app.fit101.ec/login" aria-label="Elegir Plan 16 de Semipersonalizado: $170 al mes">
+										<span class="matrix__top">
+											<span class="matrix__price" data-precio="170">$170</span>
+											<span class="tag">Más elegido</span>										</span>
+										<span class="matrix__unit">$10,63 por clase</span>																					<span class="plan-was"><del>$200</del> <span class="save">Ahorras $30</span></span>
+																				<svg class="icon icon-arrow-up-right matrix__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>									</a>
+								</td>
+															<td class="matrix__cell is-top" data-g="personal">
+									<a class="matrix__go" href="https://app.fit101.ec/login" aria-label="Elegir Plan 16 de Personalizado: $300 al mes">
+										<span class="matrix__top">
+											<span class="matrix__price" data-precio="300">$300</span>
+											<span class="tag">Más elegido</span>										</span>
+										<span class="matrix__unit">$18,75 por clase</span>																					<span class="plan-was"><del>$390</del> <span class="save">Ahorras $90</span></span>
+																				<svg class="icon icon-arrow-up-right matrix__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>									</a>
+								</td>
+													</tr>
+											<tr>
+							<th scope="row" class="matrix__n">
+																	<span class="matrix__num">20</span>
+									<span class="matrix__week">unas 5 por semana</span>
+															</th>
+															<td class="matrix__cell" data-g="semi">
+									<a class="matrix__go" href="https://app.fit101.ec/login" aria-label="Elegir Plan 20 de Semipersonalizado: $190 al mes">
+										<span class="matrix__top">
+											<span class="matrix__price" data-precio="190">$190</span>
+											<span class="tag">Mejor valor</span>										</span>
+										<span class="matrix__unit">$9,50 por clase</span>																					<span class="plan-was"><del>$220</del> <span class="save">Ahorras $30</span></span>
+																				<svg class="icon icon-arrow-up-right matrix__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>									</a>
+								</td>
+																<td class="matrix__cell is-none" data-g="personal"><span aria-hidden="true">—</span><span class="sr-only">No hay este plan en Personalizado</span></td>
+															</tr>
+											<tr>
+							<th scope="row" class="matrix__n">
+																	<span class="matrix__num is-word">Ilimitado</span>
+									<span class="matrix__week">las que quieras</span>
+															</th>
+															<td class="matrix__cell" data-g="semi">
+									<a class="matrix__go" href="https://app.fit101.ec/login" aria-label="Elegir Ilimitado de Semipersonalizado: $240 al mes">
+										<span class="matrix__top">
+											<span class="matrix__price" data-precio="240">$240</span>
+											<span class="tag">Nuevo</span>										</span>
+																														<svg class="icon icon-arrow-up-right matrix__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>									</a>
+								</td>
+																<td class="matrix__cell is-none" data-g="personal"><span aria-hidden="true">—</span><span class="sr-only">No hay este plan en Personalizado</span></td>
+															</tr>
+									</tbody>
+			</table>
+		</div>
 
-					<div class="prices__panel" role="tabpanel" id="semipersonalizado" aria-labelledby="tab-semipersonalizado" tabindex="-1">
-				<h3 class="prices__group mono-label">Semipersonalizado · Grupos de 3 a 5 personas</h3>
-				<div class="prices__grid">
-					<div class="plan-feature">
-						<div class="plan-feature__head">
-							<p class="plan-feature__name">Plan 16</p>
-							<span class="tag">Más elegido</span>						</div>
-						<p class="plan-feature__price">$170</p>
-													<p class="plan-was"><span>Antes</span> <del>$200</del> <span class="save">Ahorras $30</span></p>
-												<ul class="plan-stats">
-															<li><strong>16</strong> <span>clases</span></li>
-															<li><strong>30</strong> <span>días</span></li>
-															<li><strong>$10,63</strong> <span>por clase</span></li>
-													</ul>
-						<p class="plan-feature__inc">Todos los planes incluyen</p>
-						<ul class="check-list">
-															<li><svg class="icon icon-check " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reserva por la app</li>
-															<li><svg class="icon icon-check " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Rutina adaptada a ti</li>
-															<li><svg class="icon icon-check " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Entrenamiento guiado</li>
-															<li><svg class="icon icon-check " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Registro de tu progreso</li>
-													</ul>
-						<a class="btn btn--light btn--lg btn--block" href="https://app.fit101.ec/login"><span>Elegir Plan 16 · $170</span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-											</div>
-
-					<div class="plan-table">
-						<p class="plan-table__intro">Todos incluyen lo mismo y duran 30 días. <strong>Elige cuántas clases quieres.</strong></p>
-						<ul class="plan-list">
-															<li class="plan-row">
-									<div class="plan-row__info">
-										<h4 class="plan-row__name">Plan 4 <span class="tag">Nuevo</span></h4>
-										<p class="plan-row__meta"><strong>4 clases</strong> <span>$17,50 por clase</span></p>
-									</div>
-									<div class="plan-row__cost">
-										<p class="plan-row__price">$70</p>
-																			</div>
-									<a class="plan-row__go" href="https://app.fit101.ec/login"><span>Elegir<span class="sr-only"> Plan 4 de Semipersonalizado, $70</span></span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-								</li>
-															<li class="plan-row">
-									<div class="plan-row__info">
-										<h4 class="plan-row__name">Plan 8</h4>
-										<p class="plan-row__meta"><strong>8 clases</strong> <span>$16,25 por clase</span></p>
-									</div>
-									<div class="plan-row__cost">
-										<p class="plan-row__price">$130</p>
-																					<p class="plan-was"><del><span class="sr-only">antes </span>$150</del> <span class="save">Ahorras $20</span></p>
-																			</div>
-									<a class="plan-row__go" href="https://app.fit101.ec/login"><span>Elegir<span class="sr-only"> Plan 8 de Semipersonalizado, $130</span></span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-								</li>
-															<li class="plan-row">
-									<div class="plan-row__info">
-										<h4 class="plan-row__name">Plan 12</h4>
-										<p class="plan-row__meta"><strong>12 clases</strong> <span>$12,50 por clase</span></p>
-									</div>
-									<div class="plan-row__cost">
-										<p class="plan-row__price">$150</p>
-																					<p class="plan-was"><del><span class="sr-only">antes </span>$175</del> <span class="save">Ahorras $25</span></p>
-																			</div>
-									<a class="plan-row__go" href="https://app.fit101.ec/login"><span>Elegir<span class="sr-only"> Plan 12 de Semipersonalizado, $150</span></span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-								</li>
-															<li class="plan-row is-top">
-									<div class="plan-row__info">
-										<h4 class="plan-row__name">Plan 16 <span class="tag">Más elegido</span></h4>
-										<p class="plan-row__meta"><strong>16 clases</strong> <span>$10,63 por clase</span></p>
-									</div>
-									<div class="plan-row__cost">
-										<p class="plan-row__price">$170</p>
-																					<p class="plan-was"><del><span class="sr-only">antes </span>$200</del> <span class="save">Ahorras $30</span></p>
-																			</div>
-									<a class="plan-row__go" href="https://app.fit101.ec/login"><span>Elegir<span class="sr-only"> Plan 16 de Semipersonalizado, $170</span></span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-								</li>
-															<li class="plan-row">
-									<div class="plan-row__info">
-										<h4 class="plan-row__name">Plan 20 <span class="tag">Mejor valor</span></h4>
-										<p class="plan-row__meta"><strong>20 clases</strong> <span>$9,50 por clase</span></p>
-									</div>
-									<div class="plan-row__cost">
-										<p class="plan-row__price">$190</p>
-																					<p class="plan-was"><del><span class="sr-only">antes </span>$220</del> <span class="save">Ahorras $30</span></p>
-																			</div>
-									<a class="plan-row__go" href="https://app.fit101.ec/login"><span>Elegir<span class="sr-only"> Plan 20 de Semipersonalizado, $190</span></span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-								</li>
-															<li class="plan-row">
-									<div class="plan-row__info">
-										<h4 class="plan-row__name">Ilimitado <span class="tag">Nuevo</span></h4>
-										<p class="plan-row__meta"><strong>Clases ilimitadas</strong></p>
-									</div>
-									<div class="plan-row__cost">
-										<p class="plan-row__price">$240</p>
-																			</div>
-									<a class="plan-row__go" href="https://app.fit101.ec/login"><span>Elegir<span class="sr-only"> Ilimitado de Semipersonalizado, $240</span></span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-								</li>
-													</ul>
-					</div>
-				</div>
+		<div class="prices__foot">
+			<div class="prices__notes">
+								<p>Todos los planes incluyen reserva por la app, rutina adaptada a ti, entrenamiento guiado y registro de tu progreso.</p>
+									<p>¿Solo quieres una clase? <strong>Clase única de personalizado: $30</strong>, sin plan mensual.</p>
+							</div>
+			<div class="prices__actions">
+				<a class="btn btn--brand btn--lg" href="https://app.fit101.ec/login"><span>Elegir mi plan en la app</span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+				<a class="link-arrow" href="https://wa.me/593963271567?text=Hola%2C%20quiero%20ayuda%20para%20elegir%20mi%20plan%20en%20FIT101." target="_blank" rel="noopener"><span>¿No sabes cuál elegir? Escríbenos</span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
 			</div>
-					<div class="prices__panel" role="tabpanel" id="personalizado" aria-labelledby="tab-personalizado" tabindex="-1">
-				<h3 class="prices__group mono-label">Personalizado · 1:1 o 1:2</h3>
-				<div class="prices__grid">
-					<div class="plan-feature">
-						<div class="plan-feature__head">
-							<p class="plan-feature__name">Plan 16</p>
-							<span class="tag">Más elegido</span>						</div>
-						<p class="plan-feature__price">$300</p>
-													<p class="plan-was"><span>Antes</span> <del>$390</del> <span class="save">Ahorras $90</span></p>
-												<ul class="plan-stats">
-															<li><strong>16</strong> <span>clases</span></li>
-															<li><strong>30</strong> <span>días</span></li>
-															<li><strong>$18,75</strong> <span>por clase</span></li>
-													</ul>
-						<p class="plan-feature__inc">Todos los planes incluyen</p>
-						<ul class="check-list">
-															<li><svg class="icon icon-check " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reserva por la app</li>
-															<li><svg class="icon icon-check " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Rutina adaptada a ti</li>
-															<li><svg class="icon icon-check " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Entrenamiento guiado</li>
-															<li><svg class="icon icon-check " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Registro de tu progreso</li>
-													</ul>
-						<a class="btn btn--light btn--lg btn--block" href="https://app.fit101.ec/login"><span>Elegir Plan 16 · $300</span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-													<p class="plan-feature__note">Horario fijo que acuerdas con tu coach.</p>
-											</div>
-
-					<div class="plan-table">
-						<p class="plan-table__intro">Todos incluyen lo mismo y duran 30 días. <strong>Elige cuántas clases quieres.</strong></p>
-						<ul class="plan-list">
-															<li class="plan-row">
-									<div class="plan-row__info">
-										<h4 class="plan-row__name">Plan 4 <span class="tag">Nuevo</span></h4>
-										<p class="plan-row__meta"><strong>4 clases</strong> <span>$30 por clase</span></p>
-									</div>
-									<div class="plan-row__cost">
-										<p class="plan-row__price">$120</p>
-																			</div>
-									<a class="plan-row__go" href="https://app.fit101.ec/login"><span>Elegir<span class="sr-only"> Plan 4 de Personalizado, $120</span></span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-								</li>
-															<li class="plan-row">
-									<div class="plan-row__info">
-										<h4 class="plan-row__name">Plan 8</h4>
-										<p class="plan-row__meta"><strong>8 clases</strong> <span>$26,25 por clase</span></p>
-									</div>
-									<div class="plan-row__cost">
-										<p class="plan-row__price">$210</p>
-																					<p class="plan-was"><del><span class="sr-only">antes </span>$240</del> <span class="save">Ahorras $30</span></p>
-																			</div>
-									<a class="plan-row__go" href="https://app.fit101.ec/login"><span>Elegir<span class="sr-only"> Plan 8 de Personalizado, $210</span></span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-								</li>
-															<li class="plan-row">
-									<div class="plan-row__info">
-										<h4 class="plan-row__name">Plan 12</h4>
-										<p class="plan-row__meta"><strong>12 clases</strong> <span>$21,25 por clase</span></p>
-									</div>
-									<div class="plan-row__cost">
-										<p class="plan-row__price">$255</p>
-																					<p class="plan-was"><del><span class="sr-only">antes </span>$330</del> <span class="save">Ahorras $75</span></p>
-																			</div>
-									<a class="plan-row__go" href="https://app.fit101.ec/login"><span>Elegir<span class="sr-only"> Plan 12 de Personalizado, $255</span></span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-								</li>
-															<li class="plan-row is-top">
-									<div class="plan-row__info">
-										<h4 class="plan-row__name">Plan 16 <span class="tag">Más elegido</span></h4>
-										<p class="plan-row__meta"><strong>16 clases</strong> <span>$18,75 por clase</span></p>
-									</div>
-									<div class="plan-row__cost">
-										<p class="plan-row__price">$300</p>
-																					<p class="plan-was"><del><span class="sr-only">antes </span>$390</del> <span class="save">Ahorras $90</span></p>
-																			</div>
-									<a class="plan-row__go" href="https://app.fit101.ec/login"><span>Elegir<span class="sr-only"> Plan 16 de Personalizado, $300</span></span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-								</li>
-															<li class="plan-row">
-									<div class="plan-row__info">
-										<h4 class="plan-row__name">Clase única</h4>
-										<p class="plan-row__meta"><strong>1 clase</strong></p>
-									</div>
-									<div class="plan-row__cost">
-										<p class="plan-row__price">$30</p>
-																			</div>
-									<a class="plan-row__go" href="https://app.fit101.ec/login"><span>Elegir<span class="sr-only"> Clase única de Personalizado, $30</span></span><svg class="icon icon-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-								</li>
-													</ul>
-					</div>
-				</div>
-			</div>
-		
-		<div class="help-grid">
-			<a class="hint-box" href="#personalizado">
-				<svg class="icon icon-dumbbell hint-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/><rect x="3.5" y="9.5" width="3" height="5" rx=".5"/><rect x="17.5" y="9.5" width="3" height="5" rx=".5"/></svg>				<span><strong>¿Tienes una lesión o estás empezando?</strong><span>Te recomendamos personalizado.</span></span>
-				<svg class="icon icon-arrow-right hint-box__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>			</a>
-			<a class="hint-box" href="https://wa.me/593963271567?text=Hola%2C%20quiero%20ayuda%20para%20elegir%20mi%20plan%20en%20FIT101." target="_blank" rel="noopener">
-				<svg class="icon icon-whatsapp hint-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 20.4 4.8 16A8.6 8.6 0 1 1 8 19.2Z"/><path d="M9 8.2c.2-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.7 1 1.4 1.6 1.9.6.4 1.1.7 1.5.9.2.1.4.1.5-.1l.7-.8c.1-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.1-.1-2.6-.7-4-1.9-1.6-1.4-2.5-3-2.7-4.1-.1-.8.2-1.6.4-2Z"/></svg>				<span><strong>¿No sabes cuál elegir?</strong><span>Escríbenos y te ayudamos.</span></span>
-				<svg class="icon icon-arrow-up-right hint-box__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>			</a>
 		</div>
 	</div>
 </section>
 
-<section class="section section--alt rules" id="politicas" aria-labelledby="politicas-title">
+<section class="section section--alt" id="creditos" aria-labelledby="creditos-title">
+	<div class="wrap">
+		<div class="section-head">
+			<div>
+				<h2 id="creditos-title" class="h-display h2">Así funciona <br>tu mes.</h2>
+			</div>
+			<p class="section-head__aside">Cada crédito es una clase. <strong>Tú eliges cuándo usarlo.</strong></p>
+		</div>
+		<ol class="month">
+							<li class="month__part">
+					<span class="month__days" aria-hidden="true">
+													<span class="is-start">1</span>
+													<span>2</span>
+													<span>3</span>
+													<span>4</span>
+													<span>5</span>
+													<span>6</span>
+													<span>7</span>
+													<span>8</span>
+													<span>9</span>
+													<span>10</span>
+											</span>
+					<h3 class="month__big">1 crédito, 1 clase.</h3>
+					<p class="month__text">Eliges cuántas clases quieres al mes: de 4 a 20, o ilimitado.</p>
+				</li>
+							<li class="month__part">
+					<span class="month__days" aria-hidden="true">
+													<span>11</span>
+													<span>12</span>
+													<span>13</span>
+													<span>14</span>
+													<span>15</span>
+													<span>16</span>
+													<span>17</span>
+													<span>18</span>
+													<span>19</span>
+													<span>20</span>
+											</span>
+					<h3 class="month__big">1 hora antes.</h3>
+					<p class="month__text">Reservas y cambias tus clases en la app, con mínimo 1 hora de anticipación.</p>
+				</li>
+							<li class="month__part">
+					<span class="month__days" aria-hidden="true">
+													<span>21</span>
+													<span>22</span>
+													<span>23</span>
+													<span>24</span>
+													<span>25</span>
+													<span>26</span>
+													<span>27</span>
+													<span>28</span>
+													<span>29</span>
+													<span class="is-end">30</span>
+											</span>
+					<h3 class="month__big">30 días.</h3>
+					<p class="month__text">Tus créditos duran 30 días desde que se activan y no se acumulan.</p>
+				</li>
+					</ol>
+	</div>
+</section>
+
+<section class="section rules" id="politicas" aria-labelledby="politicas-title">
 	<div class="wrap">
 		<div class="section-head">
 			<div>
@@ -343,11 +325,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			</div>
 							<p class="section-head__aside">Lo que necesitas saber <strong>para aprovechar tus créditos.</strong></p>
 					</div>
-		<ol class="rules__list">
-							<li>
-					<h3>Reservas por la app</h3>
-					<p>Las reservas y los cambios se hacen solo por la app, con mínimo 1 hora de anticipación.</p>
-				</li>
+		<ol class="rules__list rules__list--3">
 							<li>
 					<h3>Llega antes</h3>
 					<p>Llega 5 a 10 minutos antes de tu clase. Hay hasta 5 minutos de tolerancia.</p>
@@ -355,10 +333,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 							<li>
 					<h3>Inasistencias</h3>
 					<p>Si no vas o llegas más tarde de esos 5 minutos, el crédito se da por usado.</p>
-				</li>
-							<li>
-					<h3>Vigencia</h3>
-					<p>Los créditos duran 30 días desde que se activan y no se acumulan.</p>
 				</li>
 							<li>
 					<h3>Personalizado</h3>
@@ -462,6 +436,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <script data-wp-strategy="defer" defer id="fit101-scrolltrigger-js" src="../wp-content/themes/fit101/assets/vendor/ScrollTrigger.min.js?ver=3.15.0"></script>
 <script data-wp-strategy="defer" defer id="fit101-splittext-js" src="../wp-content/themes/fit101/assets/vendor/SplitText.min.js?ver=3.15.0"></script>
 <script data-wp-strategy="defer" defer id="fit101-lenis-js" src="../wp-content/themes/fit101/assets/vendor/lenis.min.js?ver=1.3.26"></script>
-<script data-wp-strategy="defer" defer id="fit101-motion-js" src="../wp-content/themes/fit101/assets/js/motion.js?ver=2.0.0.1797108486"></script>
+<script data-wp-strategy="defer" defer id="fit101-motion-js" src="../wp-content/themes/fit101/assets/js/motion.js?ver=2.0.0.1797114061"></script>
 </body>
 </html>

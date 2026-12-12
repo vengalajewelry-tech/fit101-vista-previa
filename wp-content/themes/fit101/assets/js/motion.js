@@ -333,14 +333,14 @@
 	rise([
 		'.site-main .mono-label', '.section-head__aside', '.section-foot', '.coach__role', '.mission__text',
 		'.pass__steps', '.pass__stub > .btn', '.pass__ask', '.plans-home__copy > .tabs', '.plans-home__lead', '.plans-home__copy > .link-arrow',
-		'.prices__tabs', '.plan-table__intro', '.ask__q', '.faq-home__links', '.contact-form', '.legal__billing', '.legal__more', '.faq-page__index', '.foot__lead', '.foot__bar', '.site-footer__bottom'
+		'.prices__tabs', '.prices__foot', '.ask__q', '.faq-home__links', '.contact-form', '.legal__billing', '.legal__more', '.faq-page__index', '.foot__lead', '.foot__bar', '.site-footer__bottom'
 	].join(','), { y: 30 });
 	rise('.hint-box', { each: function (el, d) { drawSvg(el.querySelector('.hint-box__icon'), d + 0.2); } });
 	rise('.contact-rows li', { each: function (el, d) { drawSvg(el.querySelector('.contact-rows__icon'), d + 0.15); } });
 
 	/* ---------- Listas y tarjetas en cascada ---------- */
 	rise([
-		'.method-card', '.space__card', '.pass__prices > div', '.pillar', '.shift', '.fact', '.plan-feature', '.plan-row', '.rules__list li', '.diff__list li',
+		'.method-card', '.space__card', '.pass__prices > div', '.pillar', '.shift', '.month__part', '.matrix tbody tr', '.rules__list li', '.diff__list li',
 		'.faq__item', '.legal__block', '.foot__links li', '.foot__block'
 	].join(','), { y: 44, stagger: 0.09 });
 
@@ -407,7 +407,7 @@
 	});
 
 	/* ---------- Precios y cifras que suben ---------- */
-	onView($('.plans-home__price, .plan-feature__price, .plan-row__price, .fact__big, .pass__prices strong, .mode-card__price'), function (batch) {
+	onView($('.plans-home__price, .matrix__price, .pass__prices strong, .mode-card__price'), function (batch) {
 		batch.forEach(function (el, i) { countUp(el, 0.15 + i * 0.06); });
 	});
 
@@ -415,9 +415,16 @@
 	document.addEventListener('fit101:tab', function (e) {
 		var panel = e.detail && e.detail.panel;
 		if (!panel) { return; }
-		gsap.fromTo($('.plan-feature, .plan-table__intro, .plan-row, .pick__opt, .pick-box, .plans-home__inc, .check-list li, :scope > .btn', panel), { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.85, ease: EASE, stagger: 0.045, overwrite: true, clearProps: 'transform' });
-		$('.plan-feature__price, .plan-row__price, .plans-home__price', panel).forEach(function (el, i) { countUp(el, 0.05 + i * 0.04); });
+		gsap.fromTo($('.pick__opt, .pick-box, .plans-home__inc, .check-list li, :scope > .btn', panel), { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.85, ease: EASE, stagger: 0.045, overwrite: true, clearProps: 'transform' });
+		$('.plans-home__price', panel).forEach(function (el, i) { countUp(el, 0.05 + i * 0.04); });
 		ScrollTrigger.refresh(); // el panel nuevo tiene otro alto
+	});
+
+	// Planes: el mes se llena día por día al llegar (los 30 días, de izquierda a derecha).
+	onView($('.month'), function (batch) {
+		batch.forEach(function (m) {
+			gsap.fromTo($('.month__days > span', m), { autoAlpha: 0.1, scale: 0.55 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', stagger: 0.035, delay: 0.25, clearProps: 'transform,opacity,visibility' });
+		});
 	});
 
 	// Planes del inicio: las clases del mes se encienden una tras otra (al llegar a la sección y al cambiar de plan).

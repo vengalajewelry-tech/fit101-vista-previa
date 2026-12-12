@@ -303,17 +303,6 @@ address { font-style: normal; }
 .price-card .btn { margin-top: auto; }
 .tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 5px; background: rgba(var(--brand-rgb), 0.14); color: var(--brand); font-weight: 600; font-size: 14px; letter-spacing: 0; white-space: nowrap; }
 
-/* Preguntas ----------------------------------------------------------------- */
-.faq__item { border-bottom: 1px solid var(--line-2); }
-.faq__q { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; padding: 18px 8px; cursor: pointer; list-style: none; font-family: var(--f-display); font-weight: 800; letter-spacing: -0.025em; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.2; }
-.faq__q::-webkit-details-marker { display: none; }
-.faq__toggle { display: grid; place-items: center; width: 36px; height: 36px; flex: none; }
-.faq__toggle .icon { width: 30px; height: 30px; stroke-width: 1.4; }
-.faq__item .is-minus, .faq__item[open] .is-plus { display: none; }
-.faq__item[open] .is-minus { display: block; color: var(--brand); }
-.faq__a { padding: 0 8px 28px; }
-.faq__a p { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.6; color: var(--text-2); max-width: 64ch; }
-
 /* Método ------------------------------------------------------------------ */
 /* El método del inicio: un mazo de tarjetas que se apilan al bajar (sticky). motion.js achica la de atrás. */
 .stack { display: grid; gap: clamp(18px, 2.4vw, 32px); }
@@ -659,7 +648,6 @@ address { font-style: normal; }
 	.shift__range { flex-wrap: nowrap; white-space: nowrap; font-size: clamp(30px, 10vw, 60px); }
 	.shift { padding: 24px 22px; }
 	.shift__slots li { min-height: 48px; font-size: 15px; }
-	.faq__q { min-height: 66px; gap: 14px; }
 	.btn--xl { min-height: 74px; padding-inline: 26px; font-size: 22px; }
 }
 
@@ -829,17 +817,46 @@ address { font-style: normal; }
 
 
 /* Preguntas -------------------------------------------------------------- */
-.faq-page__grid { display: grid; grid-template-columns: minmax(0, 0.3fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); align-items: start; }
-.faq-page__index { position: sticky; top: calc(var(--header-h) + 24px); }
-.faq-page__index ol { display: grid; gap: 2px; border-left: 1px solid var(--line-2); }
-.faq-page__index a { display: block; margin-left: -1px; padding: 10px 0 10px 18px; border-left: 2px solid transparent; font-size: 17px; color: var(--text-2); text-decoration: none; transition: color 0.18s, border-color 0.18s; }
-.faq-page__index a:hover { color: #fff; border-left-color: var(--brand); }
-.faq-page__group + .faq-page__group { margin-top: clamp(52px, 5.5vw, 88px); }
-.faq-page__title { padding-bottom: 18px; border-bottom: 1px solid var(--line-2); font-family: var(--f-display); font-weight: 800; letter-spacing: -0.04em; font-size: clamp(32px, 3.2vw, 52px); line-height: 1.04; }
-.faq-page__list .faq__q { padding-inline: 24px; }
-.faq-page__list .faq__a { padding-inline: 24px 46px; }
-.faq-page__list .faq__item[open] { margin-block: 10px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px; }
-.faq-page .hint-box { margin-top: clamp(52px, 5.5vw, 88px); }
+/* Cada pregunta con su respuesta corta en grande (celeste) y el detalle debajo. A la izquierda, los tres momentos:
+   fijos mientras bajas, con el que estás leyendo marcado (main.js) */
+.qa-page__grid { display: grid; grid-template-columns: minmax(210px, 0.27fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 96px); align-items: start; }
+.qa-nav { position: sticky; top: calc(var(--header-h) + 36px); }
+.qa-nav ol { display: grid; gap: 4px; }
+.qa-nav ol a { display: block; padding: 12px 0 12px 20px; border-left: 2px solid var(--line-2); font-family: var(--f-display); font-weight: 800; font-size: clamp(20px, 1.55vw, 24px); line-height: 1.15; letter-spacing: -0.03em; color: rgba(238, 243, 246, 0.42); text-decoration: none; transition: color 0.25s ease, border-color 0.25s ease; }
+.qa-nav ol a:hover { color: var(--text); }
+.qa-nav ol a.is-on { color: var(--text); border-left-color: var(--brand); }
+.qa-nav .qa-nav__ask { margin: 26px 0 0 22px; font-size: 17px; white-space: nowrap; }
+.qa-group { scroll-margin-top: calc(var(--header-h) + 24px); }
+.qa-group + .qa-group { margin-top: clamp(64px, 7vw, 120px); }
+.qa-group__head { margin-bottom: clamp(18px, 2vw, 30px); }
+.qa-group__title { font-size: clamp(38px, 3.8vw, 60px); line-height: 1; letter-spacing: -0.045em; }
+.qa-group__lead { margin-top: 12px; font-size: clamp(18px, 1.4vw, 21px); color: var(--text-2); }
+.qa { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 10px clamp(24px, 3.2vw, 60px); padding-block: clamp(24px, 2.4vw, 36px); border-top: 1px solid var(--line-2); }
+.qa:last-of-type { border-bottom: 1px solid var(--line-2); }
+.qa__q { padding-top: 6px; font-family: var(--f-display); font-weight: 800; font-size: clamp(20px, 1.6vw, 25px); line-height: 1.2; letter-spacing: -0.025em; color: var(--text); }
+.qa__short { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.06; letter-spacing: -0.04em; color: var(--brand); text-wrap: balance; }
+.qa__text { max-width: 46ch; margin-top: 10px; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: var(--text-2); }
+.qa__more { margin-top: 12px; }
+.qa-group__foot { margin-top: 22px; font-size: 17px; color: var(--text-2); }
+.qa-group__foot a { color: var(--text); text-decoration-color: var(--brand); text-underline-offset: 5px; }
+.qa-page .hint-box { margin-top: clamp(56px, 6vw, 96px); }
+@media (max-width: 1080px) {
+	.qa-page__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+	.qa-nav { position: static; }
+	.qa-nav ol { display: flex; flex-wrap: wrap; gap: 10px; }
+	.qa-nav ol a, .qa-nav ol a.is-on { padding: 12px 18px; border: 1px solid var(--line-2); border-radius: 8px; font-size: 18px; color: var(--text); }
+	.qa-nav ol a:hover { border-color: var(--brand); }
+	.qa-nav .qa-nav__ask { display: none; }
+}
+@media (max-width: 760px) {
+	.qa-nav ol { display: grid; gap: 8px; }
+	.qa-nav ol a, .qa-nav ol a.is-on { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; font-size: 18px; }
+	.qa-nav ol a::after { content: "\2193"; font-family: var(--f-body); font-weight: 500; color: var(--brand); }
+	.qa { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+	.qa__q { padding-top: 0; font-size: 20px; }
+	.qa__short { font-size: 28px; }
+	.qa__text { font-size: 17px; }
+}
 
 /* Contacto ---------------------------------------------------------------- */
 .contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
@@ -905,11 +922,6 @@ address { font-style: normal; }
 	.rules__list, .rules__list--3 { grid-template-columns: minmax(0, 1fr); }
 	.diff__grid { grid-template-columns: minmax(0, 1fr); }
 	.diff__photo { position: relative; top: 0; aspect-ratio: 4 / 3.6; }
-	.faq-page__grid { grid-template-columns: minmax(0, 1fr); }
-	.faq-page__index { position: static; }
-	.faq-page__index ol { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
-	.faq-page__index a { margin: 0; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 7px; font-size: 15px; }
-	.faq-page__index a:hover { border-color: var(--brand); }
 	.contact__grid { grid-template-columns: minmax(0, 1fr); }
 	.map { aspect-ratio: 4 / 3; }
 	.legal__grid { grid-template-columns: minmax(0, 1fr); }
@@ -930,9 +942,6 @@ address { font-style: normal; }
 	.diff__row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 	.diff__arrow { display: none; }
 	.diff__list .diff__not { font-size: 20px; }
-	.faq-page__list .faq__q { padding-inline: 4px; }
-	.faq-page__list .faq__a { padding-inline: 4px 20px; }
-	.faq-page__list .faq__item[open] .faq__q, .faq-page__list .faq__item[open] .faq__a { padding-inline: 16px; }
 	.contact-rows li { grid-template-columns: 28px minmax(0, 1fr); }
 	.contact-rows .link-arrow { grid-column: 2; justify-self: start; padding-block: 2px; }
 	.contact-form { margin-inline: calc(var(--gutter) * -0.4); }

@@ -347,7 +347,7 @@
 	});
 
 	/* ---------- Titulares línea por línea al bajar ---------- */
-	var heads = $('.site-main h2.h-display, .faq-page__title').filter(function (h) { return !inIntro(h); });
+	var heads = $('.site-main h2.h-display').filter(function (h) { return !inIntro(h); });
 	if (heads.length) { gsap.set(heads, { autoAlpha: 0 }); }
 	whenFonts.then(function () {
 		heads.forEach(function (h) {
@@ -376,7 +376,7 @@
 	rise([
 		'.site-main .mono-label', '.section-head__aside', '.section-foot', '.coach__role', '.diff__lead',
 		'.pass__steps', '.pass__stub > .btn', '.pass__ask', '.plans-home__copy > .tabs', '.plans-home__lead', '.plans-home__copy > .link-arrow',
-		'.prices__tabs', '.prices__foot', '.ask__q', '.faq-home__links', '.contact-form', '.legal__billing', '.legal__more', '.faq-page__index', '.foot__lead', '.foot__bar', '.site-footer__bottom'
+		'.prices__tabs', '.prices__foot', '.ask__q', '.faq-home__links', '.contact-form', '.legal__billing', '.legal__more', '.qa-nav', '.qa-group__lead', '.qa-group__foot', '.foot__lead', '.foot__bar', '.site-footer__bottom'
 	].join(','), { y: 30 });
 	rise('.hint-box', { each: function (el, d) { drawSvg(el.querySelector('.hint-box__icon'), d + 0.2); } });
 	rise('.contact-rows li', { each: function (el, d) { drawSvg(el.querySelector('.contact-rows__icon'), d + 0.15); } });
@@ -384,7 +384,7 @@
 	/* ---------- Listas y tarjetas en cascada ---------- */
 	rise([
 		'.pilares__item', '.space__card', '.pass__prices > div', '.pillar', '.shift', '.month__part', '.matrix tbody tr', '.rules__list li', '.diff__list li',
-		'.faq__item', '.legal__block', '.foot__links li', '.foot__block'
+		'.qa', '.legal__block', '.foot__links li', '.foot__block'
 	].join(','), { y: 44, stagger: 0.09 });
 
 	// Modalidades: la tarjeta sube y la foto se descubre.
@@ -556,30 +556,6 @@
 			});
 		});
 	}
-
-	/* ---------- Acordeones ---------- */
-	$('.faq__item').forEach(function (d) {
-		var sum = d.querySelector('summary');
-		var ans = d.querySelector('.faq__a');
-		if (!sum || !ans) { return; }
-		sum.addEventListener('click', function (e) {
-			e.preventDefault();
-			if (d.dataset.busy) { return; }
-			d.dataset.busy = '1';
-			var done = function () {
-				delete d.dataset.busy;
-				gsap.set(ans, { clearProps: 'height,paddingBottom,opacity,overflow' });
-				ScrollTrigger.refresh();
-			};
-			gsap.set(ans, { overflow: 'hidden' });
-			if (!d.open) {
-				d.open = true;
-				gsap.from(ans, { height: 0, paddingBottom: 0, opacity: 0, duration: 0.6, ease: 'power3.out', onComplete: done });
-			} else {
-				gsap.to(ans, { height: 0, paddingBottom: 0, opacity: 0, duration: 0.45, ease: 'power3.inOut', onComplete: function () { d.open = false; done(); } });
-			}
-		});
-	});
 
 	/* ---------- Menú móvil en cascada ---------- */
 	document.addEventListener('fit101:menu-open', function () {

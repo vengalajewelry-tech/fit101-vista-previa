@@ -255,4 +255,27 @@
 			}, { threshold: 0.25 }).observe(v);
 		}
 	});
+	/* Preguntas: en la lista de la izquierda se marca el momento que estás leyendo (la franja a un tercio de la pantalla) */
+	var qaNav = document.querySelector('[data-qa-nav]');
+	if (qaNav && 'IntersectionObserver' in window) {
+		var qaLinks = Array.prototype.slice.call(qaNav.querySelectorAll('ol a[href^="#"]'));
+		var qaGroups = qaLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+		var qaSeen = {};
+		var qaMark = function (id) {
+			qaLinks.forEach(function (a) {
+				var on = a.getAttribute('href') === '#' + id;
+				a.classList.toggle('is-on', on);
+				if (on) { a.setAttribute('aria-current', 'location'); } else { a.removeAttribute('aria-current'); }
+			});
+		};
+		if (qaGroups.length) {
+			qaMark(qaGroups[0].id);
+			var qaIo = new IntersectionObserver(function (en) {
+				en.forEach(function (e) { qaSeen[e.target.id] = e.isIntersecting; });
+				var cur = qaGroups.filter(function (g) { return qaSeen[g.id]; })[0];
+				if (cur) { qaMark(cur.id); }
+			}, { rootMargin: '-30% 0px -60% 0px' });
+			qaGroups.forEach(function (g) { qaIo.observe(g); });
+		}
+	}
 })();

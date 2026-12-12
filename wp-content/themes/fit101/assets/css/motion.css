@@ -51,8 +51,6 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes mx-arrow { 45% { transform: translate(110%, -110%); opacity: 0; } 46% { transform: translate(-110%, 110%); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @keyframes mx-arrow-r { 45% { transform: translateX(120%); opacity: 0; } 46% { transform: translateX(-120%); opacity: 0; } 100% { transform: none; opacity: 1; } }
 
-.faq__toggle { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.faq__item[open] .faq__toggle { transform: rotate(180deg); }
 
 @media (prefers-reduced-motion: no-preference) {
 	.mobile-menu:not([hidden]) { animation: mx-fade 0.22s ease; }

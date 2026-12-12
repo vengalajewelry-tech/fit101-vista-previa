@@ -784,7 +784,7 @@ address { font-style: normal; }
 
 .diff__grid { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
 .diff__photo { position: sticky; top: calc(var(--header-h) + 24px); border-radius: 10px; overflow: hidden; aspect-ratio: 900 / 1180; background: var(--surface); }
-.diff__photo img { width: 100%; height: 100%; object-fit: cover; }
+.diff__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; } /* las cabezas van arriba: en el celular el cuadro es ancho */
 .diff__list h3 { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.1; margin-bottom: 10px; }
 .diff__list p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; color: var(--text-2); max-width: 36em; }
 

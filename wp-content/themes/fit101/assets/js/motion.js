@@ -246,47 +246,90 @@
 	}
 
 	/* ---------- Fotos con un leve parallax al bajar ---------- */
-	$('.mode-card__media img, .stack__photo img, .space__photo img, .diff__photo img, .method-card__photo img').forEach(function (img) {
+	$('.mode-card__media img, .stack__photo img, .space__photo img, .diff__photo img').forEach(function (img) {
 		img.classList.add('mx-img');
 		gsap.fromTo(img, { '--py': '-5%' }, {
 			'--py': '5%',
 			ease: 'none',
-			scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true, pinnedContainer: img.closest('[data-hscroll]') || undefined }
+			scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
 		});
 	});
 
-	/* ---------- El método fijo (computadora): la sección se queda quieta y las fotos pasan ----------
-	   Va antes de los revelados: cambia el alto de la página y los demás se miden después. */
+	/* ---------- Acerca de, el método (computadora): la lista se queda quieta y al bajar pasa de un pilar al siguiente.
+	   La foto del pilar activo ocupa la derecha. Clic en un pilar = baja hasta él. Va antes de los revelados:
+	   el pin cambia el alto de la página y los demás se miden después. ---------- */
 	gsap.matchMedia().add('(min-width: 1081px) and (min-height: 700px)', function () {
 		var undo = [];
-		$('[data-hscroll]').forEach(function (sec) {
-			var track = sec.querySelector('[data-hscroll-track]');
-			if (!track) { return; }
-			sec.classList.add('is-hscroll');
-			var line = document.createElement('div');
-			line.className = 'hscroll-bar';
-			line.setAttribute('aria-hidden', 'true');
-			line.appendChild(document.createElement('span'));
-			track.parentNode.insertBefore(line, track.nextSibling);
-			var dist = function () { return Math.max(0, track.scrollWidth - track.clientWidth); };
-			var tl = gsap.timeline({
-				defaults: { ease: 'none' },
-				scrollTrigger: {
-					trigger: sec,
-					start: 'top top',
-					end: function () { return '+=' + Math.round(dist() * 1.15); },
-					pin: true,
-					scrub: 0.6,
-					anticipatePin: 1,
-					invalidateOnRefresh: true
-				}
+		$('[data-pilares]').forEach(function (box) {
+			var items = $('.pilares__item', box);
+			var figs = items.map(function (it) { return it.querySelector('.pilares__photo'); });
+			if (items.length < 2 || figs.indexOf(null) > -1) { return; }
+			var stage = document.createElement('div');
+			stage.className = 'pilares__stage';
+			figs.forEach(function (f) { stage.appendChild(f); });
+			box.appendChild(stage);
+			box.classList.add('is-pilares');
+			gsap.set(figs, { clipPath: HIDDEN });
+			var cur = -1, st = null;
+			var show = function (i) {
+				if (i === cur) { return; }
+				var prev = cur;
+				cur = i;
+				items.forEach(function (it, k) {
+					it.classList.toggle('is-on', k === i);
+					it.querySelector('.pilares__hit').setAttribute('aria-pressed', k === i ? 'true' : 'false');
+				});
+				figs.forEach(function (f, k) { f.style.zIndex = k === i ? 2 : (k === prev ? 1 : 0); });
+				// Bajando, la foto nueva sube desde abajo; subiendo, baja desde arriba.
+				gsap.fromTo(figs[i], { clipPath: prev > i ? 'inset(0% 0% 100% 0%)' : HIDDEN }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power3.inOut', overwrite: true });
+				gsap.fromTo(figs[i].querySelector('img'), { scale: 1.14 }, { scale: 1, duration: 1.2, ease: EASE, overwrite: true });
+			};
+			items.forEach(function (it, k) {
+				var b = document.createElement('button');
+				b.type = 'button';
+				b.className = 'pilares__hit';
+				b.setAttribute('aria-label', 'Ver ' + it.querySelector('.pilares__name').textContent.trim());
+				b.addEventListener('click', function () {
+					if (!st) { show(k); return; }
+					var y = st.start + (k + 0.5) / items.length * (st.end - st.start);
+					var l = window.__fit101Lenis;
+					if (l) { l.scrollTo(y, { duration: 1.1 }); } else { window.scrollTo({ top: y, behavior: 'smooth' }); }
+				});
+				it.appendChild(b);
 			});
-			tl.to(track, { x: function () { return -dist(); } }, 0)
-				.fromTo(line.firstChild, { scaleX: 0 }, { scaleX: 1 }, 0);
-			$('img.mx-img', track).forEach(function (img) { tl.fromTo(img, { '--px': '6%' }, { '--px': '-6%' }, 0); });
-			undo.push(function () { sec.classList.remove('is-hscroll'); line.remove(); });
+			var headerH = function () { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 88; };
+			// La primera foto aparece al asomar la sección; después manda el scroll.
+			ScrollTrigger.create({ trigger: box, start: 'top 85%', once: true, onEnter: function () { if (cur < 0) { show(0); } } });
+			st = ScrollTrigger.create({
+				trigger: box,
+				pin: true,
+				start: function () { return 'center ' + Math.round((window.innerHeight + headerH()) / 2) + 'px'; },
+				end: function () { return '+=' + Math.round(window.innerHeight * 0.42 * items.length); },
+				invalidateOnRefresh: true,
+				onUpdate: function (self) { show(Math.min(items.length - 1, Math.floor(self.progress * items.length))); }
+			});
+			undo.push(function () {
+				items.forEach(function (it, k) {
+					var b = it.querySelector('.pilares__hit');
+					if (b) { b.remove(); }
+					it.appendChild(figs[k]);
+					it.classList.toggle('is-on', k === 0);
+				});
+				gsap.set(figs, { clearProps: 'clipPath,zIndex' });
+				gsap.set($('img', box), { clearProps: 'transform,scale' });
+				stage.remove();
+				box.classList.remove('is-pilares');
+			});
 		});
 		return function () { undo.forEach(function (f) { f(); }); };
+	});
+	// En el celular (o pantallas bajas) cada pilar trae su foto, que se descubre al llegar.
+	gsap.matchMedia().add('(max-width: 1080px), (max-height: 699px)', function () {
+		var figs = $('[data-pilares] .pilares__photo');
+		if (!figs.length) { return; }
+		gsap.set(figs, { clipPath: HIDDEN });
+		onView(figs, function (batch) { batch.forEach(function (w, i) { clipIn(w, i * 0.1); }); });
+		return function () { gsap.set(figs, { clearProps: 'clipPath' }); };
 	});
 
 	/* ---------- El método del inicio: al llegar la siguiente tarjeta, la de atrás se achica y oscurece ---------- */
@@ -304,7 +347,7 @@
 	});
 
 	/* ---------- Titulares línea por línea al bajar ---------- */
-	var heads = $('.site-main h2.h-display, .mission__statement, .faq-page__title').filter(function (h) { return !inIntro(h); });
+	var heads = $('.site-main h2.h-display, .faq-page__title').filter(function (h) { return !inIntro(h); });
 	if (heads.length) { gsap.set(heads, { autoAlpha: 0 }); }
 	whenFonts.then(function () {
 		heads.forEach(function (h) {
@@ -331,7 +374,7 @@
 
 	/* ---------- Textos que suben ---------- */
 	rise([
-		'.site-main .mono-label', '.section-head__aside', '.section-foot', '.coach__role', '.mission__text',
+		'.site-main .mono-label', '.section-head__aside', '.section-foot', '.coach__role', '.diff__lead',
 		'.pass__steps', '.pass__stub > .btn', '.pass__ask', '.plans-home__copy > .tabs', '.plans-home__lead', '.plans-home__copy > .link-arrow',
 		'.prices__tabs', '.prices__foot', '.ask__q', '.faq-home__links', '.contact-form', '.legal__billing', '.legal__more', '.faq-page__index', '.foot__lead', '.foot__bar', '.site-footer__bottom'
 	].join(','), { y: 30 });
@@ -340,7 +383,7 @@
 
 	/* ---------- Listas y tarjetas en cascada ---------- */
 	rise([
-		'.method-card', '.space__card', '.pass__prices > div', '.pillar', '.shift', '.month__part', '.matrix tbody tr', '.rules__list li', '.diff__list li',
+		'.pilares__item', '.space__card', '.pass__prices > div', '.pillar', '.shift', '.month__part', '.matrix tbody tr', '.rules__list li', '.diff__list li',
 		'.faq__item', '.legal__block', '.foot__links li', '.foot__block'
 	].join(','), { y: 44, stagger: 0.09 });
 
@@ -373,8 +416,17 @@
 		});
 	}
 
+	/* ---------- Acerca de: lo que suele haber en otro gimnasio se tacha al llegar a su fila ---------- */
+	var nots = $('.diff__not s');
+	if (nots.length) {
+		gsap.set(nots, { '--strike': '0%' });
+		onView(nots, function (batch) {
+			batch.forEach(function (el, i) { gsap.to(el, { '--strike': '100%', duration: 0.7, ease: 'power2.inOut', delay: 0.45 + i * 0.12 }); });
+		});
+	}
+
 	/* ---------- Fotos que se descubren ---------- */
-	var photos = $('.space__photo, .space__video, .diff__photo, .coach__photo, .method-card__photo, .map');
+	var photos = $('.space__photo, .space__video, .diff__photo, .coach__photo, .map');
 	if (photos.length) {
 		gsap.set(photos, { clipPath: HIDDEN });
 		onView(photos, function (batch) { batch.forEach(function (w, i) { clipIn(w, i * 0.1); }); });

@@ -150,6 +150,12 @@ address { font-style: normal; }
 .site-header__actions { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); flex: none; }
 .site-header__login { color: var(--text-2); }
 .site-header__login:hover { color: #fff; }
+/* MSV Nutrition: la otra marca de Mario, separada de la app por una rayita */
+.site-header__msv { display: inline-flex; align-items: center; gap: 6px; padding: 10px 0; padding-right: clamp(16px, 2vw, 28px); border-right: 1px solid var(--line-2); font-size: 16px; font-weight: 500; color: var(--text-2); text-decoration: none; white-space: nowrap; }
+.site-header__msv .icon { width: 16px; height: 16px; color: var(--brand); transition: transform 0.2s ease; }
+.site-header__msv:hover { color: #fff; }
+.site-header__msv:hover .icon { transform: translate(2px, -2px); }
+.mobile-menu__msv small { display: block; margin-top: 4px; font-family: var(--f-body); font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
 .menu-toggle { display: none; align-items: center; gap: 12px; background: none; border: 0; padding: 10px 0 10px 12px; min-height: 48px; font-size: 16px; font-weight: 500; }
 .menu-toggle .icon { width: 26px; height: 26px; }
 
@@ -532,7 +538,7 @@ address { font-style: normal; }
    Pantallas más chicas
    ========================================================================== */
 @media (max-width: 1180px) {
-	.main-nav a, .site-header__login { font-size: 15px; }
+	.main-nav a, .site-header__login, .site-header__msv { font-size: 15px; }
 	.site-header__actions .btn { padding-inline: 18px; }
 }
 
@@ -787,26 +793,40 @@ address { font-style: normal; }
 .rules__links { display: flex; flex-wrap: wrap; gap: 8px 34px; }
 
 /* Acerca de ---------------------------------------------------------------- */
-.mission__grid { display: grid; grid-template-columns: minmax(0, 0.3fr) minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 96px); }
-.mission__grid > .mono-label { padding-top: 12px; }
-.mission__statement { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.04em; line-height: 1.04; font-size: clamp(34px, 4.3vw, 70px); }
-.mission__statement span { color: var(--muted); }
-.mission__text { margin-top: clamp(28px, 3vw, 44px); max-width: 38em; font-size: clamp(18px, 1.55vw, 23px); line-height: 1.5; color: var(--text-2); }
 
 .diff__grid { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
 .diff__photo { position: sticky; top: calc(var(--header-h) + 24px); border-radius: 10px; overflow: hidden; aspect-ratio: 900 / 1180; background: var(--surface); }
 .diff__photo img { width: 100%; height: 100%; object-fit: cover; }
-.diff .h2 { margin-bottom: clamp(28px, 3vw, 48px); }
-.diff__list li { padding-block: clamp(22px, 2.4vw, 34px); border-top: 1px solid var(--line-2); }
 .diff__list h3 { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.1; margin-bottom: 10px; }
 .diff__list p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; color: var(--text-2); max-width: 36em; }
 
-.method-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
-.method-card:nth-child(even) { margin-top: clamp(40px, 6vw, 96px); }
-.method-card__photo { margin-bottom: 22px; border-radius: 8px; overflow: hidden; aspect-ratio: 3 / 4; background: var(--surface); }
-.method-card__photo img { width: 100%; height: 100%; object-fit: cover; }
-.method-card h3 { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.035em; font-size: clamp(26px, 2.5vw, 40px); line-height: 1.05; margin-bottom: 10px; }
-.method-card p { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.42; color: var(--muted); max-width: 24ch; }
+/* Acerca de: el método. Sin JS (y en el celular) cada pilar va con su foto; en computadora motion.js pasa las fotos
+   a la derecha (.pilares__stage) y la lista se queda quieta mientras bajas */
+.pilares__item { position: relative; padding-block: clamp(20px, 2vw, 28px); border-top: 1px solid var(--line-2); }
+.pilares__item:last-child { border-bottom: 1px solid var(--line-2); }
+.pilares__name { font-family: var(--f-display); font-weight: 800; font-size: clamp(38px, 4vw, 64px); line-height: 1; letter-spacing: -0.045em; color: var(--text); transition: color 0.3s ease; }
+.pilares__line { max-width: 30ch; margin-top: 10px; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.42; color: var(--text-2); transition: color 0.3s ease; }
+.pilares__photo { max-width: 640px; margin-top: 18px; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); }
+.pilares__photo img { width: 100%; height: 100%; object-fit: cover; }
+.pilares.is-pilares { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 96px); }
+.is-pilares .pilares__item { padding-left: 26px; cursor: pointer; }
+.is-pilares .pilares__item::before { content: ""; position: absolute; left: 0; top: clamp(22px, 2vw, 30px); bottom: clamp(22px, 2vw, 30px); width: 3px; border-radius: 2px; background: var(--brand); transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.is-pilares .pilares__item.is-on::before { transform: scaleY(1); }
+.is-pilares .pilares__item:not(.is-on) .pilares__name { color: rgba(238, 243, 246, 0.26); }
+.is-pilares .pilares__item:not(.is-on) .pilares__line { color: rgba(238, 243, 246, 0.22); }
+.is-pilares .pilares__item:not(.is-on):hover .pilares__name { color: rgba(238, 243, 246, 0.55); }
+.pilares__hit { position: absolute; inset: 0; z-index: 1; border: 0; background: transparent; cursor: pointer; }
+.pilares__hit:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 6px; }
+.pilares__stage { position: relative; border-radius: 12px; overflow: hidden; background: var(--surface); }
+.pilares__stage .pilares__photo { position: absolute; inset: 0; max-width: none; margin: 0; border-radius: 0; aspect-ratio: auto; }
+.diff .h2 { margin-bottom: 14px; }
+.diff__lead { margin-bottom: clamp(26px, 3vw, 44px); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; color: var(--text-2); }
+/* Cada fila: lo que suele haber en otro gimnasio, tachado, y al lado lo que hacemos */
+.diff__row { display: grid; grid-template-columns: minmax(0, 0.7fr) auto minmax(0, 1.3fr); align-items: start; gap: 10px clamp(16px, 2vw, 30px); padding-block: clamp(22px, 2.4vw, 34px); border-top: 1px solid var(--line-2); }
+.diff__list .diff__not { max-width: none; font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 2vw, 32px); line-height: 1.12; letter-spacing: -0.03em; color: rgba(238, 243, 246, 0.42); }
+.diff__not s { --strike: 100%; text-decoration: none; background: linear-gradient(var(--brand), var(--brand)) no-repeat 0 56% / var(--strike) 3px; }
+.diff__arrow { width: 24px; height: 24px; margin-top: 6px; color: var(--brand); }
+
 
 /* Preguntas -------------------------------------------------------------- */
 .faq-page__grid { display: grid; grid-template-columns: minmax(0, 0.3fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); align-items: start; }
@@ -883,12 +903,8 @@ address { font-style: normal; }
 	.crumbs { padding-bottom: 28px; }
 	.page-hero__media { min-height: 0; aspect-ratio: 4 / 3.3; }
 	.rules__list, .rules__list--3 { grid-template-columns: minmax(0, 1fr); }
-	.mission__grid { grid-template-columns: minmax(0, 1fr); }
-	.mission__grid > .mono-label { padding-top: 0; margin-bottom: 0; }
 	.diff__grid { grid-template-columns: minmax(0, 1fr); }
 	.diff__photo { position: relative; top: 0; aspect-ratio: 4 / 3.6; }
-	.method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
-	.method-card:nth-child(even) { margin-top: 0; }
 	.faq-page__grid { grid-template-columns: minmax(0, 1fr); }
 	.faq-page__index { position: static; }
 	.faq-page__index ol { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
@@ -911,12 +927,9 @@ address { font-style: normal; }
 	.prices__tabs .tabs__btn { min-height: 62px; font-size: 16px; }
 	.tabs__sub { font-size: 14px; }
 	.rules__list li { grid-template-columns: 40px minmax(0, 1fr); }
-	.diff__list li { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
-	/* Método: carrusel horizontal en el celular */
-	.method-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
-	.method-grid::-webkit-scrollbar { display: none; }
-	.method-card { flex: 0 0 76%; scroll-snap-align: start; }
-	.method-card h3 { font-size: 28px; }
+	.diff__row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+	.diff__arrow { display: none; }
+	.diff__list .diff__not { font-size: 20px; }
 	.faq-page__list .faq__q { padding-inline: 4px; }
 	.faq-page__list .faq__a { padding-inline: 4px 20px; }
 	.faq-page__list .faq__item[open] .faq__q, .faq-page__list .faq__item[open] .faq__a { padding-inline: 16px; }

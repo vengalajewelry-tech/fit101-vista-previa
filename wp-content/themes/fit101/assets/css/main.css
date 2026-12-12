@@ -562,7 +562,7 @@ address { font-style: normal; }
 	.sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 49; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(6, 10, 15, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line-2); transform: translateY(110%); visibility: hidden; transition: transform 0.3s ease, visibility 0.3s; }
 	.sticky-cta.is-visible { transform: none; visibility: visible; }
 	.sticky-cta__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-	.sticky-cta .btn { min-height: 54px; padding-inline: 14px; gap: 10px; font-size: 17px; justify-content: center; }
+	.sticky-cta .btn { min-height: 54px; padding-inline: 12px; gap: 8px; font-size: 17px; justify-content: center; white-space: nowrap; }
 	.site-footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 }
 
@@ -788,25 +788,16 @@ address { font-style: normal; }
 .diff__list h3 { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.1; margin-bottom: 10px; }
 .diff__list p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; color: var(--text-2); max-width: 36em; }
 
-/* Acerca de: el método. Sin JS (y en el celular) cada pilar va con su foto; en computadora motion.js pasa las fotos
-   a la derecha (.pilares__stage) y la lista se queda quieta mientras bajas */
-.pilares__item { position: relative; padding-block: clamp(20px, 2vw, 28px); border-top: 1px solid var(--line-2); }
-.pilares__item:last-child { border-bottom: 1px solid var(--line-2); }
-.pilares__name { font-family: var(--f-display); font-weight: 800; font-size: clamp(38px, 4vw, 64px); line-height: 1; letter-spacing: -0.045em; color: var(--text); transition: color 0.3s ease; }
-.pilares__line { max-width: 30ch; margin-top: 10px; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.42; color: var(--text-2); transition: color 0.3s ease; }
-.pilares__photo { max-width: 640px; margin-top: 18px; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); }
+/* Acerca de: el método. Cada pilar con su foto arriba: 4 en fila en computadora, 2 en tablet, uno debajo del otro
+   en el celular. Sin efectos de scroll (12 dic 2026) */
+.pilares__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 2.4vw, 40px) clamp(16px, 1.6vw, 26px); }
+.pilares__item { display: flex; flex-direction: column; }
+.pilares__photo { order: -1; margin: 0 0 18px; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); }
 .pilares__photo img { width: 100%; height: 100%; object-fit: cover; }
-.pilares.is-pilares { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 96px); }
-.is-pilares .pilares__item { padding-left: 26px; cursor: pointer; }
-.is-pilares .pilares__item::before { content: ""; position: absolute; left: 0; top: clamp(22px, 2vw, 30px); bottom: clamp(22px, 2vw, 30px); width: 3px; border-radius: 2px; background: var(--brand); transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.is-pilares .pilares__item.is-on::before { transform: scaleY(1); }
-.is-pilares .pilares__item:not(.is-on) .pilares__name { color: rgba(238, 243, 246, 0.26); }
-.is-pilares .pilares__item:not(.is-on) .pilares__line { color: rgba(238, 243, 246, 0.22); }
-.is-pilares .pilares__item:not(.is-on):hover .pilares__name { color: rgba(238, 243, 246, 0.55); }
-.pilares__hit { position: absolute; inset: 0; z-index: 1; border: 0; background: transparent; cursor: pointer; }
-.pilares__hit:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 6px; }
-.pilares__stage { position: relative; border-radius: 12px; overflow: hidden; background: var(--surface); }
-.pilares__stage .pilares__photo { position: absolute; inset: 0; max-width: none; margin: 0; border-radius: 0; aspect-ratio: auto; }
+.pilares__name { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 2.4vw, 38px); line-height: 1; letter-spacing: -0.04em; color: var(--text); }
+.pilares__line { max-width: 30ch; margin-top: 10px; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.42; color: var(--text-2); }
+@media (max-width: 1080px) { .pilares__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .pilares__list { grid-template-columns: minmax(0, 1fr); } }
 .diff .h2 { margin-bottom: 14px; }
 .diff__lead { margin-bottom: clamp(26px, 3vw, 44px); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; color: var(--text-2); }
 /* Cada fila: lo que suele haber en otro gimnasio, tachado, y al lado lo que hacemos */
@@ -988,17 +979,94 @@ address { font-style: normal; }
 	.legal__content { font-size: 17px; }
 }
 
-/* Cinta en movimiento (parts/cinta.php) ---------------------------------- */
-.ticker { overflow: hidden; padding-block: clamp(22px, 2.4vw, 36px); background: var(--bg-deep); border-block: 1px solid var(--line); }
-.ticker__track { display: flex; width: max-content; will-change: transform; }
-.ticker__group { display: flex; flex-shrink: 0; align-items: center; }
-.ticker__item { display: inline-flex; align-items: center; gap: 0.36em; padding-inline: clamp(24px, 2.8vw, 52px); border-right: 1px solid var(--line-2); font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 3.6vw, 60px); line-height: 1.05; letter-spacing: -0.035em; white-space: nowrap; color: var(--text); font-variant-numeric: tabular-nums; }
-.ticker__item .icon { width: 0.74em; height: 0.74em; color: var(--brand); stroke-width: 2; }
-.ticker__item strong { font-weight: 800; color: var(--brand-hi); }
-
 /* Pestañas: la marca blanca se desliza a la elegida (main.js agrega .tabs__ink) */
 .tabs.has-ink { position: relative; isolation: isolate; }
 .tabs__ink { position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 12px) / 2); border-radius: 6px; background: var(--paper); transform: translateX(calc(var(--tab-i, 0) * (100% + 4px))); transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .tabs.has-ink .tabs__btn[aria-selected="true"] { background: transparent; }
 .tabs.has-ink .tabs__btn { transition: color 0.3s ease; }
 @media (prefers-reduced-motion: reduce) { .tabs__ink { transition: none; } .ask__a.is-in { animation: none; } }
+
+/* ==========================================================================
+   Inicio simple (12 dic 2026): precios arriba con su botón «Comprar» y, abajo, escribirnos y llegar.
+   Sin efectos de scroll: solo cambios de color al pasar el mouse.
+   ========================================================================== */
+.shop { padding-block: clamp(28px, 3.6vw, 52px) clamp(56px, 6vw, 96px); }
+.shop__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: end; gap: 14px clamp(28px, 4vw, 72px); margin-bottom: clamp(22px, 2.6vw, 36px); }
+.shop__title { font-size: clamp(40px, 4.2vw, 66px); }
+.shop__lead { padding-bottom: 6px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.4; color: var(--text-2); }
+.shop__lead strong { color: var(--text); font-weight: 600; }
+
+.shop__switch { display: none; }
+.shop__pick { display: grid; align-content: center; gap: 2px; min-height: 64px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: background-color 0.18s ease, border-color 0.18s ease; }
+.shop__pick-name { font-size: 16px; font-weight: 600; line-height: 1.2; }
+.shop__pick-from { font-size: 14px; color: var(--muted); }
+.shop__pick[aria-pressed="true"] { border-color: var(--brand); background: rgba(var(--brand-rgb), 0.12); }
+.shop__pick[aria-pressed="true"] .shop__pick-from { color: var(--brand-hi); }
+.shop__pick:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.shop__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 28px); align-items: start; }
+.shop__col { border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; scroll-margin-top: calc(var(--header-h) + 16px); }
+.shop__head { display: flex; align-items: center; gap: 18px; padding: clamp(18px, 1.8vw, 26px) clamp(18px, 2vw, 28px) 0; }
+.shop__thumb { flex: none; width: 72px; height: 72px; margin: 0; border-radius: 10px; overflow: hidden; background: var(--bg); }
+.shop__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.shop__name { font-family: var(--f-display); font-weight: 800; font-size: clamp(26px, 2.3vw, 36px); line-height: 1; letter-spacing: -0.04em; }
+.shop__sub { margin-top: 6px; font-size: 16px; line-height: 1.35; color: var(--text-2); }
+.shop__ideal { padding: 14px clamp(18px, 2vw, 28px) 18px; font-size: 17px; line-height: 1.4; color: var(--brand-hi); }
+
+.shop__list { border-top: 1px solid var(--line-2); }
+.shop__row + .shop__row { border-top: 1px solid var(--line); }
+.shop__buy { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px clamp(16px, 1.8vw, 26px); min-height: 78px; padding: 14px clamp(18px, 2vw, 28px); color: inherit; text-decoration: none; transition: background-color 0.18s ease; }
+.shop__buy:hover { background: rgba(var(--brand-rgb), 0.08); }
+.shop__buy:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.shop__row.is-top .shop__buy { background: rgba(var(--brand-rgb), 0.08); box-shadow: inset 3px 0 0 var(--brand); }
+.shop__row.is-top .shop__buy:hover { background: rgba(var(--brand-rgb), 0.14); }
+.shop__n { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-family: var(--f-display); font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -0.03em; }
+.shop__n .tag { font-family: var(--f-body); letter-spacing: 0; }
+.shop__meta { display: block; margin-top: 4px; font-size: 15px; line-height: 1.3; color: var(--muted); }
+.shop__cost { display: grid; justify-items: end; gap: 2px; }
+.shop__price { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 2.3vw, 36px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.shop__was { font-size: 15px; color: var(--muted); text-decoration-thickness: 1px; }
+.shop__cta { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border: 1px solid rgba(var(--brand-rgb), 0.6); border-radius: 7px; color: var(--brand); font-size: 16px; font-weight: 600; white-space: nowrap; transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+.shop__cta .icon { width: 18px; height: 18px; }
+.shop__buy:hover .shop__cta, .shop__row.is-top .shop__cta { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
+
+.shop__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: clamp(22px, 2.4vw, 34px); }
+.shop__note { font-size: 17px; line-height: 1.4; color: var(--text-2); }
+.shop__help { justify-content: flex-start; gap: 12px; }
+
+/* En el inicio el pie va corto: logo, menú y lo legal (el contacto está justo arriba) */
+.site-footer.is-short { padding-top: clamp(36px, 4vw, 56px); }
+.site-footer.is-short .foot__bar { margin-top: 0; padding-top: 0; border-top: 0; }
+
+.reach__wa { margin-top: clamp(22px, 2.4vw, 32px); justify-content: flex-start; gap: 14px; }
+.reach__wa .icon { width: 24px; height: 24px; }
+.reach__ig { margin-top: 18px; font-size: 18px; }
+.reach__address { margin-bottom: 10px; font-style: normal; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.35; color: var(--text); }
+.reach__address span { display: block; margin-top: 4px; font-size: 17px; color: var(--text-2); }
+
+@media (max-width: 1080px) {
+	.shop__intro { grid-template-columns: minmax(0, 1fr); }
+	.shop__buy { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "what cta" "cost cta"; gap: 6px 14px; padding: 14px 18px; }
+	.shop__what { grid-area: what; }
+	.shop__cost { grid-area: cost; display: flex; align-items: baseline; gap: 10px; }
+	.shop__cta { grid-area: cta; }
+}
+
+@media (max-width: 760px) {
+	.shop__title { font-size: clamp(34px, 9.4vw, 46px); }
+	.shop__lead { font-size: 18px; }
+	.shop__switch:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+	.shop__cols { grid-template-columns: minmax(0, 1fr); }
+	.shop.has-switch .shop__col:not(.is-on) { display: none; }
+	.shop__head { gap: 14px; padding: 16px 16px 0; }
+	.shop__thumb { width: 56px; height: 56px; }
+	.shop__name { font-size: 26px; }
+	.shop__sub { font-size: 15px; }
+	.shop__ideal { padding: 12px 16px 14px; font-size: 16px; }
+	.shop__buy { min-height: 0; padding: 14px 16px; }
+	.shop__n { font-size: 20px; }
+	.shop__price { font-size: 26px; }
+	.shop__cta { min-height: 44px; padding: 0 14px; }
+	.shop__foot { flex-direction: column; align-items: stretch; }
+	.shop__help { width: 100%; }
+}

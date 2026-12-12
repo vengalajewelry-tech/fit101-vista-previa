@@ -209,20 +209,46 @@
 		Array.prototype.forEach.call(document.querySelectorAll('[role="tab"]'), function (t) { t.addEventListener('click', function () { requestAnimationFrame(caret); }); });
 	});
 
-	/* Formulario de Contacto: arma el mensaje y abre WhatsApp. No guarda nada en el sitio. */
+	/* Formulario de Contacto: arma el mensaje y abre WhatsApp. No guarda nada en el sitio.
+	   Mientras escribes, «Así nos llega» muestra el mensaje tal cual va a salir. */
 	Array.prototype.forEach.call(document.querySelectorAll('[data-wa-form]'), function (form) {
+		var val = function (name) {
+			var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('[name="' + name + '"]:not([type="radio"])');
+			return el ? el.value.trim() : '';
+		};
+		var lines = function () {
+			var out = ['Hola, soy ' + val('nombre') + '.'];
+			if (val('interes')) { out.push('Me interesa: ' + val('interes') + '.'); }
+			if (val('text')) { out.push(val('text')); }
+			return out;
+		};
+		var box = form.querySelector('[data-wa-preview]');
+		var bubble = form.querySelector('[data-wa-bubble]');
+		var paint = function () {
+			if (!bubble) { return; }
+			var l = lines();
+			bubble.textContent = '';
+			if (!val('nombre')) {
+				// Sin nombre todavía: el hueco se ve en gris para que se entienda qué falta.
+				bubble.appendChild(document.createTextNode('Hola, soy '));
+				var gap = document.createElement('em');
+				gap.textContent = 'tu nombre';
+				bubble.appendChild(gap);
+				bubble.appendChild(document.createTextNode('.' + (l.length > 1 ? '\n' + l.slice(1).join('\n') : '')));
+			} else {
+				bubble.textContent = l.join('\n');
+			}
+		};
+		if (box) {
+			box.hidden = false;
+			paint();
+			form.addEventListener('input', paint);
+			form.addEventListener('change', paint);
+		}
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
 			if (form.reportValidity && !form.reportValidity()) { return; }
-			var val = function (name) {
-				var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('[name="' + name + '"]:not([type="radio"])');
-				return el ? el.value.trim() : '';
-			};
-			var lines = ['Hola, soy ' + val('nombre') + '.'];
-			var interes = val('interes');
-			if (interes) { lines.push('Me interesa: ' + interes + '.'); }
-			if (val('text')) { lines.push(val('text')); }
-			window.open(form.action + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+			window.open(form.action + '?text=' + encodeURIComponent(lines().join('\n')), '_blank', 'noopener');
 		});
 	});
 

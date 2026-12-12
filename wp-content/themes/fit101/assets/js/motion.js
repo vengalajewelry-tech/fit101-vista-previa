@@ -376,10 +376,10 @@
 	rise([
 		'.site-main .mono-label', '.section-head__aside', '.section-foot', '.coach__role', '.diff__lead',
 		'.pass__steps', '.pass__stub > .btn', '.pass__ask', '.plans-home__copy > .tabs', '.plans-home__lead', '.plans-home__copy > .link-arrow',
-		'.prices__tabs', '.prices__foot', '.ask__q', '.faq-home__links', '.contact-form', '.legal__billing', '.legal__more', '.qa-nav', '.qa-group__lead', '.qa-group__foot', '.foot__lead', '.foot__bar', '.site-footer__bottom'
+		'.prices__tabs', '.prices__foot', '.ask__q', '.faq-home__links', '.contact-form', '.legal__billing', '.legal__more', '.write__visit', '.visit__address', '.visit__go', '.visit__hours', '.qa-nav', '.qa-group__lead', '.qa-group__foot', '.foot__lead', '.foot__bar', '.site-footer__bottom'
 	].join(','), { y: 30 });
 	rise('.hint-box', { each: function (el, d) { drawSvg(el.querySelector('.hint-box__icon'), d + 0.2); } });
-	rise('.contact-rows li', { each: function (el, d) { drawSvg(el.querySelector('.contact-rows__icon'), d + 0.15); } });
+	rise('.channel', { each: function (el, d) { drawSvg(el.querySelector('.channel__icon'), d + 0.15); } });
 
 	/* ---------- Listas y tarjetas en cascada ---------- */
 	rise([

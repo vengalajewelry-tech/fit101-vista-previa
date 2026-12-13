@@ -1103,21 +1103,20 @@ address { font-style: normal; }
 	.space--solo .space__video { aspect-ratio: 4 / 4.6; }
 }
 
-/* Inicio: MSV Nutrition. Panel con Mario de médico parado sobre el borde de abajo, la cabeza asoma por arriba */
-.msv-home { padding-top: clamp(80px, 8vw, 132px); }
-.msv-home__panel { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: end; gap: 0 clamp(24px, 3vw, 48px); border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: radial-gradient(70% 90% at 82% 100%, rgba(var(--brand-rgb), 0.2), transparent 70%), linear-gradient(160deg, var(--surface), var(--bg-2)); }
-.msv-home__copy { align-self: center; padding: clamp(32px, 4vw, 64px) 0 clamp(32px, 4vw, 64px) clamp(26px, 4vw, 64px); }
+/* Inicio: MSV Nutrition. Mario de médico, foto entera: su fondo de estudio ya viene del color del panel (--bg-2,
+   preparar-fotos.py → teñida), así que se funde sin borde. Si cambia --bg-2, rehacer la foto con el color nuevo. */
+.msv-home__panel { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); overflow: hidden; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: radial-gradient(70% 90% at 0% 0%, rgba(var(--brand-rgb), 0.12), transparent 70%), var(--bg-2); }
+.msv-home__copy { align-self: center; padding: clamp(36px, 4.4vw, 72px) 0 clamp(36px, 4.4vw, 72px) clamp(26px, 4.4vw, 72px); }
 .msv-home .h2 { max-width: 13em; font-size: clamp(34px, 3.6vw, 56px); }
 .msv-home__lead { max-width: 32em; margin-top: 16px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.45; color: var(--text-2); }
 .msv-home__lead strong { font-weight: 600; color: var(--text); }
 .msv-home__btn { gap: 14px; margin-top: clamp(24px, 2.6vw, 36px); }
-.msv-home__photo { justify-self: center; margin: calc(-1 * clamp(48px, 5vw, 84px)) 0 0; padding-right: clamp(12px, 2vw, 32px); }
-.msv-home__photo img { display: block; width: auto; height: clamp(400px, 38vw, 560px); max-width: 100%; object-fit: contain; object-position: bottom; }
+.msv-home__photo { position: relative; min-height: clamp(440px, 40vw, 580px); margin: 0; }
+.msv-home__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%); mask-image: linear-gradient(90deg, transparent, #000 24%); }
 @media (max-width: 760px) {
-	.msv-home { padding-top: 96px; }
-	.msv-home__panel { grid-template-columns: minmax(0, 1fr); background: radial-gradient(90% 50% at 50% 30%, rgba(var(--brand-rgb), 0.2), transparent 70%), linear-gradient(180deg, var(--surface), var(--bg-2)); }
-	.msv-home__photo { grid-row: 1; margin-top: -64px; padding: 0; border-bottom: 1px solid var(--line-2); width: 100%; display: flex; justify-content: center; }
-	.msv-home__photo img { height: 340px; }
-	.msv-home__copy { padding: 24px 20px 26px; }
+	.msv-home__panel { grid-template-columns: minmax(0, 1fr); }
+	.msv-home__photo { grid-row: 1; min-height: 0; height: 380px; }
+	.msv-home__photo img { object-position: 50% 12%; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
+	.msv-home__copy { padding: 4px 20px 26px; }
 	.msv-home__btn { width: 100%; justify-content: space-between; }
 }

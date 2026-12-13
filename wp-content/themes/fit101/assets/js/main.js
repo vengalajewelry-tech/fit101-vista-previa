@@ -305,25 +305,26 @@
 		}
 	}
 
-	/* Precios del inicio: en el celular se ve una modalidad a la vez y el selector de arriba cambia de una a otra
-	   (en computadora el CSS esconde el selector y muestra las dos). Sin JS van una debajo de la otra.
-	   Un enlace a #personalizado abre esa modalidad. */
+	/* Precios del inicio: cada tarjeta muestra el plan más elegido y «Ver todos los planes» despliega el resto.
+	   Sin JS se ven todos (el CSS solo pliega cuando está .has-more). Un enlace a #personalizado lo abre desplegado. */
 	var shop = document.querySelector('[data-shop]');
 	if (shop) {
-		var picks = Array.prototype.slice.call(shop.querySelectorAll('[data-shop-pick]'));
-		var cols = Array.prototype.slice.call(shop.querySelectorAll('.shop__col'));
-		var pickShop = function (g) {
-			picks.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-shop-pick') === g ? 'true' : 'false'); });
-			cols.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-g') === g); });
+		var setOpen = function (col, open) {
+			var b = col.querySelector('[data-shop-more]');
+			col.classList.toggle('is-open', open);
+			if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
 		};
-		picks.forEach(function (b) { b.addEventListener('click', function () { pickShop(b.getAttribute('data-shop-pick')); }); });
+		Array.prototype.forEach.call(shop.querySelectorAll('[data-shop-more]'), function (b) {
+			var col = b.closest('.shop__col');
+			b.hidden = false;
+			b.addEventListener('click', function () { setOpen(col, !col.classList.contains('is-open')); });
+		});
 		var fromHash = function () {
 			var col = location.hash && document.getElementById(location.hash.slice(1));
-			if (col && col.classList.contains('shop__col')) { pickShop(col.getAttribute('data-g')); }
+			if (col && col.classList.contains('shop__col')) { setOpen(col, true); }
 		};
+		shop.classList.add('has-more');
 		fromHash();
 		window.addEventListener('hashchange', fromHash);
-		shop.querySelector('[data-shop-switch]').hidden = false;
-		shop.classList.add('has-switch');
 	}
 })();

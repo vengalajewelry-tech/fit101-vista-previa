@@ -994,22 +994,18 @@ address { font-style: normal; }
 .shop__lead { padding-bottom: 6px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.4; color: var(--text-2); }
 .shop__lead strong { color: var(--text); font-weight: 600; }
 
-.shop__switch { display: none; }
-.shop__pick { display: grid; align-content: center; gap: 2px; min-height: 64px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: background-color 0.18s ease, border-color 0.18s ease; }
-.shop__pick-name { font-size: 16px; font-weight: 600; line-height: 1.2; }
-.shop__pick-from { font-size: 14px; color: var(--muted); }
-.shop__pick[aria-pressed="true"] { border-color: var(--brand); background: rgba(var(--brand-rgb), 0.12); }
-.shop__pick[aria-pressed="true"] .shop__pick-from { color: var(--brand-hi); }
-.shop__pick:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .shop__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 28px); align-items: start; }
 .shop__col { border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; scroll-margin-top: calc(var(--header-h) + 16px); }
-.shop__head { display: flex; align-items: center; gap: 18px; padding: clamp(18px, 1.8vw, 26px) clamp(18px, 2vw, 28px) 0; }
-.shop__thumb { flex: none; width: 72px; height: 72px; margin: 0; border-radius: 10px; overflow: hidden; background: var(--bg); }
-.shop__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.shop__photo { position: relative; margin: 0; aspect-ratio: 2 / 1; overflow: hidden; background: var(--bg); }
+.shop__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+.shop__head { padding: clamp(18px, 1.8vw, 26px) clamp(18px, 2vw, 28px) 0; }
+.shop__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.shop__from { font-size: 16px; color: var(--muted); white-space: nowrap; }
+.shop__from strong { font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 1.8vw, 28px); letter-spacing: -0.03em; color: var(--text); }
 .shop__name { font-family: var(--f-display); font-weight: 800; font-size: clamp(26px, 2.3vw, 36px); line-height: 1; letter-spacing: -0.04em; }
 .shop__sub { margin-top: 6px; font-size: 16px; line-height: 1.35; color: var(--text-2); }
-.shop__ideal { padding: 14px clamp(18px, 2vw, 28px) 18px; font-size: 17px; line-height: 1.4; color: var(--brand-hi); }
+.shop__ideal { padding: 12px 0 18px; font-size: 17px; line-height: 1.4; color: var(--brand-hi); }
 
 .shop__list { border-top: 1px solid var(--line-2); }
 .shop__row + .shop__row { border-top: 1px solid var(--line); }
@@ -1028,6 +1024,17 @@ address { font-style: normal; }
 .shop__cta { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border: 1px solid rgba(var(--brand-rgb), 0.6); border-radius: 7px; color: var(--brand); font-size: 16px; font-weight: 600; white-space: nowrap; transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
 .shop__cta .icon { width: 18px; height: 18px; }
 .shop__buy:hover .shop__cta, .shop__row.is-top .shop__cta { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
+
+/* «Ver todos los planes»: con JS, cada tarjeta muestra solo el más elegido hasta que se despliega */
+.shop.has-more .shop__col:not(.is-open) .shop__row:not(.is-top) { display: none; }
+.shop__more { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 0 18px; border: 0; border-top: 1px solid var(--line-2); background: transparent; color: var(--brand); font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; transition: background-color 0.18s ease; }
+.shop__more:hover { background: rgba(var(--brand-rgb), 0.08); }
+.shop__more:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.shop__more .icon { width: 18px; height: 18px; transition: transform 0.18s ease; }
+.shop__more-n { color: var(--muted); font-weight: 500; }
+.shop__more-close, .is-open .shop__more-open { display: none; }
+.is-open .shop__more-close { display: inline; }
+.is-open .shop__more .icon { transform: rotate(180deg); }
 
 .shop__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: clamp(22px, 2.4vw, 34px); }
 .shop__steps { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.4; color: var(--text); }
@@ -1056,14 +1063,12 @@ address { font-style: normal; }
 @media (max-width: 760px) {
 	.shop__title { font-size: clamp(34px, 9.4vw, 46px); }
 	.shop__lead { font-size: 18px; }
-	.shop__switch:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
 	.shop__cols { grid-template-columns: minmax(0, 1fr); }
-	.shop.has-switch .shop__col:not(.is-on) { display: none; }
-	.shop__head { gap: 14px; padding: 16px 16px 0; }
-	.shop__thumb { width: 56px; height: 56px; }
+	.shop__photo { aspect-ratio: 16 / 10; }
+	.shop__head { padding: 16px 16px 0; }
 	.shop__name { font-size: 26px; }
 	.shop__sub { font-size: 15px; }
-	.shop__ideal { padding: 12px 16px 14px; font-size: 16px; }
+	.shop__ideal { padding: 10px 0 14px; font-size: 16px; }
 	.shop__buy { min-height: 0; padding: 14px 16px; }
 	.shop__n { font-size: 20px; }
 	.shop__price { font-size: 26px; }
@@ -1089,4 +1094,12 @@ address { font-style: normal; }
 @media (max-width: 760px) {
 	.about-home__grid { grid-template-columns: minmax(0, 1fr); }
 	.about-home__actions .btn { width: 100%; justify-content: space-between; }
+}
+
+/* El espacio en el inicio: sin la franja de la dirección (está en el contacto), foto y video a la misma altura */
+.space--solo .space__photo { grid-column: 1 / 9; }
+.space--solo .space__video { grid-column: 9 / 13; grid-row: 1; align-self: stretch; aspect-ratio: auto; box-shadow: none; }
+@media (max-width: 960px) {
+	.space--solo .space__photo, .space--solo .space__video { grid-column: 1; grid-row: auto; }
+	.space--solo .space__video { aspect-ratio: 4 / 4.6; }
 }

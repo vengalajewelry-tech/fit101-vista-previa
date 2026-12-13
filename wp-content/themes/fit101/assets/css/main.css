@@ -454,8 +454,6 @@ address { font-style: normal; }
 .ask.is-ready .ask__a::before { content: ""; position: absolute; left: -9px; top: var(--caret-y, 39px); width: 16px; height: 16px; background: var(--surface); border-left: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); transform: translateY(-50%) rotate(45deg); }
 .ask__a.is-in { animation: ask-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes ask-in { from { opacity: 0; translate: 0 12px; } }
-.faq-home__links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 32px; }
-.faq-home__links .link-arrow { font-size: 18px; }
 
 /* Cierre --------------------------------------------------------------------------- */
 /* Cierre: el pase de la primera clase. Las dos muescas son círculos del color del fondo sobre la línea punteada. */
@@ -990,7 +988,7 @@ address { font-style: normal; }
    Inicio simple (12 dic 2026): precios arriba con su botón «Comprar» y, abajo, escribirnos y llegar.
    Sin efectos de scroll: solo cambios de color al pasar el mouse.
    ========================================================================== */
-.shop { padding-block: clamp(28px, 3.6vw, 52px) clamp(56px, 6vw, 96px); }
+.shop { padding-block: clamp(44px, 5vw, 80px) clamp(56px, 6vw, 96px); }
 .shop__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: end; gap: 14px clamp(28px, 4vw, 72px); margin-bottom: clamp(22px, 2.6vw, 36px); }
 .shop__title { font-size: clamp(40px, 4.2vw, 66px); }
 .shop__lead { padding-bottom: 6px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.4; color: var(--text-2); }
@@ -1032,7 +1030,9 @@ address { font-style: normal; }
 .shop__buy:hover .shop__cta, .shop__row.is-top .shop__cta { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
 
 .shop__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: clamp(22px, 2.4vw, 34px); }
-.shop__note { font-size: 17px; line-height: 1.4; color: var(--text-2); }
+.shop__steps { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.4; color: var(--text); }
+.shop__steps strong { font-weight: 600; color: var(--brand-hi); }
+.shop__note { margin-top: 6px; font-size: 16px; line-height: 1.4; color: var(--muted); }
 .shop__help { justify-content: flex-start; gap: 12px; }
 
 /* En el inicio el pie va corto: logo, menú y lo legal (el contacto está justo arriba) */
@@ -1072,15 +1072,7 @@ address { font-style: normal; }
 	.shop__help { width: 100%; }
 }
 
-/* Inicio como embudo (12 dic 2026): cómo se empieza, quiénes somos y las dudas, cada uno con «Elegir mi plan» */
-.start { padding-block: clamp(34px, 3.6vw, 56px); background: var(--bg-deep); border-block: 1px solid var(--line); }
-.start__grid { display: grid; grid-template-columns: minmax(0, 0.3fr) minmax(0, 1fr); gap: 22px clamp(28px, 4vw, 72px); align-items: center; }
-.start__title { font-size: clamp(32px, 3vw, 48px); line-height: 1; letter-spacing: -0.045em; }
-.start__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 56px); }
-.start__list li { position: relative; display: grid; align-content: start; gap: 6px; }
-.start__list strong { font-family: var(--f-display); font-weight: 800; font-size: clamp(20px, 1.6vw, 25px); line-height: 1.15; letter-spacing: -0.025em; }
-.start__list span { font-size: 16px; line-height: 1.4; color: var(--text-2); }
-.start__arrow { position: absolute; top: 2px; right: calc(clamp(28px, 3.4vw, 56px) / -2 - 11px); width: 22px; height: 22px; color: var(--brand); }
+/* Inicio: quiénes somos (12 dic 2026), con «Elegir mi plan» */
 
 .about-home__grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(28px, 4.6vw, 80px); align-items: center; }
 .about-home__photo { margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 1200 / 1089; background: var(--surface); }
@@ -1089,21 +1081,12 @@ address { font-style: normal; }
 .about-home__list { margin-top: clamp(22px, 2.4vw, 34px); border-top: 1px solid var(--line-2); }
 .about-home__list li { padding-block: 14px; border-bottom: 1px solid var(--line-2); font-size: clamp(17px, 1.3vw, 20px); line-height: 1.4; color: var(--text-2); }
 .about-home__list strong { font-weight: 600; color: var(--text); }
-.about-home__actions, .faq-home__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: clamp(26px, 2.8vw, 40px); }
-.about-home__actions .btn, .faq-home__foot .btn { gap: 14px; }
+.about-home__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: clamp(26px, 2.8vw, 40px); }
+.about-home__actions .btn { gap: 14px; }
 
-.about-home .h2, .faq-home .h2 { font-size: clamp(36px, 3.8vw, 60px); }
-.faq-home__title { margin-bottom: clamp(22px, 2.6vw, 38px); }
+.about-home .h2 { font-size: clamp(36px, 3.8vw, 60px); }
 
-@media (max-width: 1080px) {
-	.start__grid { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 760px) {
-	.start__list { grid-template-columns: minmax(0, 1fr); gap: 0; }
-	.start__list li { padding-block: 14px 14px; padding-left: 34px; border-top: 1px solid var(--line-2); }
-	.start__list li:last-child { border-bottom: 1px solid var(--line-2); }
-	.start__list li::before { content: ""; position: absolute; left: 6px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
-	.start__arrow { display: none; }
 	.about-home__grid { grid-template-columns: minmax(0, 1fr); }
-	.about-home__actions .btn, .faq-home__foot .btn { width: 100%; justify-content: space-between; }
+	.about-home__actions .btn { width: 100%; justify-content: space-between; }
 }

@@ -529,7 +529,7 @@ address { font-style: normal; }
 	.site-header__actions .btn { padding-inline: 18px; }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1140px) { /* con 5 enlaces en el menú, por debajo de esto no caben con los botones */
 	:root { --header-h: 72px; }
 	.main-nav, .site-header__actions { display: none; }
 	.menu-toggle { display: inline-flex; margin-left: auto; }

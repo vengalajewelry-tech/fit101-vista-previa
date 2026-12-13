@@ -42,7 +42,7 @@
 			var link = e.target.closest('a[href*="#"]');
 			if (link && link.pathname === location.pathname) { closeMenu(); }
 		});
-		window.addEventListener('resize', function () { if (!menu.hidden && window.innerWidth > 1080) { closeMenu(); } });
+		window.addEventListener('resize', function () { if (!menu.hidden && window.innerWidth > 1140) { closeMenu(); } });
 	}
 
 	/* Barra fija del celular: aparece después de la portada */

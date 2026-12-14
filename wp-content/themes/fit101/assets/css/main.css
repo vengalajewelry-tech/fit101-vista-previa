@@ -1127,3 +1127,18 @@ address { font-style: normal; }
 @media (max-width: 760px) {
 	.coach__msv .btn { width: 100%; justify-content: space-between; }
 }
+
+/* Inicio: el podcast. Texto a la izquierda y el reproductor de video de Spotify (16:9) a la derecha */
+.podcast-home__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 4.6vw, 80px); align-items: center; }
+.podcast-home .h2 { font-size: clamp(36px, 3.8vw, 60px); }
+.podcast-home__lead { max-width: 30em; margin-top: 16px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.45; color: var(--text-2); }
+.podcast-home__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: clamp(26px, 2.8vw, 40px); }
+.podcast-home__actions .btn { gap: 14px; }
+.podcast-home__player { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); }
+.podcast-home__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 960px) {
+	.podcast-home__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+	.podcast-home__actions .btn { width: 100%; justify-content: space-between; }
+}

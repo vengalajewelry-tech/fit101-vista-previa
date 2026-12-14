@@ -528,12 +528,17 @@ address { font-style: normal; }
 /* ==========================================================================
    Pantallas más chicas
    ========================================================================== */
-@media (max-width: 1180px) {
+@media (max-width: 1360px) { /* seis enlaces en el menú: en pantallas medianas todo se junta un poco */
+	.site-header__inner { gap: 20px; }
+	.brand img { width: 136px; }
+	.main-nav ul { gap: 20px; }
 	.main-nav a, .site-header__login, .site-header__msv { font-size: 15px; }
+	.site-header__actions { gap: 16px; }
+	.site-header__msv { padding-right: 16px; }
 	.site-header__actions .btn { padding-inline: 18px; }
 }
 
-@media (max-width: 1140px) { /* con 5 enlaces en el menú, por debajo de esto no caben con los botones */
+@media (max-width: 1180px) { /* con 6 enlaces en el menú, por debajo de esto no caben con los botones */
 	:root { --header-h: 72px; }
 	.main-nav, .site-header__actions { display: none; }
 	.menu-toggle { display: inline-flex; margin-left: auto; }

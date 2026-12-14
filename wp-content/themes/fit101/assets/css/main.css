@@ -406,6 +406,10 @@ address { font-style: normal; }
 .pillar dd { grid-column: 2; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.3; }
 .pillar dd strong { font-weight: 600; color: var(--text); }
 .pillar dd span { display: block; margin-top: 2px; font-size: clamp(16px, 1.15vw, 18px); color: var(--muted); }
+.coach__msv { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; max-width: 680px; margin-bottom: clamp(16px, 2vw, 24px); }
+.coach__msv p { flex: 1 1 260px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.4; color: var(--text-2); }
+.coach__msv strong { font-weight: 600; color: var(--text); }
+.coach__msv .btn { gap: 14px; }
 .coach__photo { position: relative; justify-self: center; width: 100%; max-width: 480px; }
 .coach__photo::before { content: ""; position: absolute; inset: 4% -18% 0; background: radial-gradient(48% 42% at 50% 38%, rgba(var(--brand-rgb), 0.5), rgba(var(--brand-rgb), 0.14) 58%, transparent 76%); pointer-events: none; }
 .coach__photo img { position: relative; display: block; width: 100%; height: auto; }
@@ -1119,4 +1123,7 @@ address { font-style: normal; }
 	.msv-home__photo img { object-position: 50% 12%; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
 	.msv-home__copy { padding: 4px 20px 26px; }
 	.msv-home__btn { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 760px) {
+	.coach__msv .btn { width: 100%; justify-content: space-between; }
 }

@@ -327,4 +327,26 @@
 		fromHash();
 		window.addEventListener('hashchange', fromHash);
 	}
+
+	/* «Comprar»: primero pregunta si ya tiene cuenta en la app. Sin <dialog>, el enlace lleva a crear la cuenta. */
+	var buy = document.querySelector('[data-buy]');
+	if (buy && typeof buy.showModal === 'function') {
+		var login = buy.querySelector('[data-buy-login]');
+		var loginUrl = login.href;
+		var from = null;
+		Array.prototype.forEach.call(document.querySelectorAll('[data-buy-open]'), function (a) {
+			a.addEventListener('click', function (e) {
+				if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) { return; }
+				e.preventDefault();
+				from = a;
+				buy.querySelector('[data-buy-plan]').textContent = a.getAttribute('data-plan');
+				buy.querySelector('[data-buy-precio]').textContent = a.getAttribute('data-precio');
+				login.href = a.getAttribute('data-enlace') || loginUrl;
+				buy.showModal();
+			});
+		});
+		buy.querySelector('[data-buy-close]').addEventListener('click', function () { buy.close(); });
+		buy.addEventListener('click', function (e) { if (e.target === buy) { buy.close(); } });
+		buy.addEventListener('close', function () { if (from) { from.focus({ preventScroll: true }); } });
+	}
 })();

@@ -183,7 +183,7 @@ address { font-style: normal; }
 .hero-home::after { content: ""; position: absolute; inset: auto 0 0; height: 150px; z-index: 1; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 .hero-home__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); min-height: min(880px, calc(100svh - var(--header-h))); }
 .hero-home__copy { padding-block: clamp(40px, 3.5vw, 72px) clamp(44px, 4vw, 72px); align-self: center; position: relative; z-index: 2; }
-.hero-home__title { font-family: var(--f-display); font-weight: 800; font-size: clamp(52px, min(6.75vw, 11vh), 112px); line-height: 1; letter-spacing: -0.045em; margin-bottom: 28px; }
+.hero-home__title { font-family: var(--f-display); font-weight: 800; font-size: clamp(50px, min(6.1vw, 10.6vh), 102px); line-height: 1; letter-spacing: -0.045em; margin-bottom: 28px; }
 .hero-home__title span { display: block; }
 .hero-home__title .is-soft { background: linear-gradient(180deg, var(--brand-hi) 8%, var(--brand) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .hero-home__lead { font-size: clamp(19px, 1.65vw, 26px); line-height: 1.38; color: var(--text-2); max-width: 600px; margin-bottom: 20px; }
@@ -580,7 +580,7 @@ address { font-style: normal; }
 	.brand img { width: 138px; }
 	.btn { font-size: 16px; }
 	.btn--lg { min-height: 60px; font-size: 18px; padding-inline: 22px; }
-	.hero-home__title { font-size: clamp(46px, 13.6vw, 66px); margin-bottom: 22px; }
+	.hero-home__title { font-size: clamp(38px, 12.2vw, 62px); margin-bottom: 22px; }
 	.hero-home__lead { font-size: 18px; }
 	.meta-pin { font-size: 16px; margin-bottom: 26px; }
 	.hero-home__actions { flex-direction: column; align-items: stretch; gap: 16px; }
@@ -1147,3 +1147,23 @@ address { font-style: normal; }
 @media (max-width: 760px) {
 	.podcast-home__actions .btn { width: 100%; justify-content: space-between; }
 }
+
+/* El espacio en el inicio: sigue directo debajo del equipo, sin título (21 dic 2026) ------------- */
+.space--sigue { padding-top: 0; }
+.about-home { padding-bottom: clamp(40px, 4.4vw, 68px); }
+
+/* Ventana de «Comprar»: crear cuenta o iniciar sesión ------------------------------------------- */
+.buy { width: min(480px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); overflow-y: auto; }
+.buy::backdrop { background: rgba(4, 7, 10, 0.78); }
+.buy__box { position: relative; display: grid; gap: 12px; padding: 30px 28px 24px; }
+.buy__close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--text-2); }
+.buy__close:hover { background: var(--surface-2); color: #fff; }
+.buy__close .icon { width: 22px; height: 22px; }
+.buy__plan { padding-right: 44px; color: var(--text-2); }
+.buy__plan strong { color: var(--brand); font-weight: 600; }
+.buy__title { font-size: clamp(32px, 7.4vw, 42px); }
+.buy__steps { display: grid; gap: 10px; margin: 8px 0 12px; counter-reset: paso; }
+.buy__steps li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: baseline; line-height: 1.4; counter-increment: paso; }
+.buy__steps li::before { content: counter(paso); font-family: var(--f-display); font-weight: 800; font-size: 22px; line-height: 1; color: var(--brand); }
+.buy .btn { min-height: 58px; font-size: 18px; }
+.buy__help { justify-self: center; margin-top: 6px; font-size: 16px; }

@@ -1046,9 +1046,7 @@ address { font-style: normal; }
 .is-open .shop__more .icon { transform: rotate(180deg); }
 
 .shop__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: clamp(22px, 2.4vw, 34px); }
-.shop__steps { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.4; color: var(--text); }
-.shop__steps strong { font-weight: 600; color: var(--brand-hi); }
-.shop__note { margin-top: 6px; font-size: 16px; line-height: 1.4; color: var(--muted); }
+.shop__note { font-size: 16px; line-height: 1.4; color: var(--muted); }
 .shop__help { justify-content: flex-start; gap: 12px; }
 
 /* En el inicio el pie va corto: logo, menú y lo legal (el contacto está justo arriba) */
@@ -1151,6 +1149,42 @@ address { font-style: normal; }
 /* El espacio en el inicio: sigue directo debajo del equipo, sin título (21 dic 2026) ------------- */
 .space--sigue { padding-top: 0; }
 .about-home { padding-bottom: clamp(40px, 4.4vw, 68px); }
+
+/* Inicio: cómo inscribirte (24 dic 2026). A la izquierda el titular se queda fijo; a la derecha, los pasos unidos
+   por una línea, cada uno con el pedazo de pantalla de la app que vas a tocar ---------------------------- */
+.join { padding-top: clamp(24px, 2.6vw, 44px); } /* mismo fondo que los precios: es la misma compra */
+.join__grid { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); gap: clamp(28px, 4.6vw, 80px); align-items: start; }
+.join__intro { position: sticky; top: calc(var(--header-h) + 32px); }
+.join__title { font-size: clamp(40px, 4.2vw, 66px); }
+.join__lead { max-width: 20em; margin: 16px 0 18px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.45; color: var(--text-2); }
+.join__steps { counter-reset: paso; }
+.join__step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 18px clamp(22px, 2.6vw, 44px); align-items: center; padding: 0 0 clamp(30px, 3vw, 46px) 68px; counter-increment: paso; }
+.join__step:last-child { padding-bottom: 0; }
+.join__step::before { content: counter(paso); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-family: var(--f-display); font-weight: 800; font-size: 21px; line-height: 1; }
+.join__step:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: rgba(var(--brand-rgb), 0.38); }
+.join__copy { align-self: start; }
+.join__name { padding-top: 6px; font-family: var(--f-display); font-weight: 800; font-size: clamp(25px, 2.1vw, 34px); line-height: 1.04; letter-spacing: -0.035em; }
+.join__text { max-width: 30em; margin-top: 10px; font-size: 18px; line-height: 1.45; color: var(--text-2); }
+.join__text strong { font-weight: 600; color: var(--text); }
+.join__text a, .join__alt a { text-decoration-color: var(--brand); text-underline-offset: 4px; }
+.join__do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; }
+.join__do .btn { gap: 14px; }
+.join__alt { font-size: 16px; line-height: 1.45; color: var(--text-2); }
+.join__screen { overflow: hidden; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--surface); }
+.join__screen img { width: 100%; }
+@media (max-width: 1080px) {
+	.join__grid { grid-template-columns: minmax(0, 1fr); }
+	.join__intro { position: static; }
+	.join__lead { max-width: none; }
+}
+@media (max-width: 760px) {
+	.join__title { font-size: clamp(34px, 9.4vw, 46px); }
+	.join__step { grid-template-columns: minmax(0, 1fr); padding-left: 54px; padding-bottom: 34px; }
+	.join__step::before { width: 38px; height: 38px; font-size: 19px; }
+	.join__step:not(:last-child)::after { left: 18px; top: 38px; }
+	.join__name { padding-top: 5px; }
+	.join__do .btn { width: 100%; }
+}
 
 /* Ventana de «Comprar»: crear cuenta o iniciar sesión ------------------------------------------- */
 .buy { width: min(480px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); overflow-y: auto; }

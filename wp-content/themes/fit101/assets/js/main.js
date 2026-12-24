@@ -346,6 +346,7 @@
 			});
 		});
 		buy.querySelector('[data-buy-close]').addEventListener('click', function () { buy.close(); });
+		buy.querySelector('[data-buy-pasos]').addEventListener('click', function () { from = null; buy.close(); }); // baja a «Cómo inscribirte»
 		buy.addEventListener('click', function (e) { if (e.target === buy) { buy.close(); } });
 		buy.addEventListener('close', function () { if (from) { from.focus({ preventScroll: true }); } });
 	}
